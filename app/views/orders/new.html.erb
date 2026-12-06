@@ -1,0 +1,3 @@
+<% content_for :title, "Nuevo pedido" %>
+<%= page_header "Nuevo pedido", back: (@order.client ? client_path(@order.client) : orders_path) %>
+<%= render "form", order: @order %>

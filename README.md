@@ -1,0 +1,46 @@
+# Masarte
+
+App web mobile-first para que el distribuidor de Masarte lleve clientes, productos,
+pedidos, entregas y cobros (cuenta corriente por cliente).
+
+Stack: Rails 8.1 (Ruby 4.0.10), PostgreSQL, Hotwire (Turbo + Stimulus), CSS propio sin build.
+
+## Desarrollo local
+
+```bash
+export ASDF_RUBY_VERSION=4.0.10   # asdf en esta Mac no lee .ruby-version
+bundle install
+bin/rails db:prepare              # crea la base, carga catálogo y datos de ejemplo
+bin/rails server -p 3070
+```
+
+Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en development).
+
+## Qué hace
+
+- **Inicio**: repartos de hoy, pedidos atrasados, total por cobrar, cobrado y vendido en el mes.
+- **Pedidos**: vista por día, pendientes o todos. El formulario lista todos los productos activos
+  con botones +/− para cargar cantidades rápido desde el celular. Un pedido se marca
+  "entregado y cobrado" o "entregado, queda a cuenta".
+- **Clientes**: datos de contacto (llamar, WhatsApp, mapa), saldo de cuenta corriente y movimientos.
+- **Productos**: catálogo por categoría, precio y unidad. Lista de precios imprimible / PDF.
+- **Cobros**: por mes, con totales por forma de pago. Pueden ir a cuenta o a un pedido.
+- **Usuarios**: alta de personas que pueden entrar.
+
+El saldo de un cliente es lo entregado menos lo cobrado. Los pedidos pendientes o cancelados no suman.
+
+## Deploy en Coolify
+
+1. Crear un recurso PostgreSQL en Coolify y copiar su URL interna.
+2. Crear la aplicación desde el repo con build pack **Dockerfile**, puerto **80**.
+3. Variables de entorno:
+   - `DATABASE_URL` = URL de la base de Coolify
+   - `SECRET_KEY_BASE` = salida de `bin/rails secret`
+   - `ADMIN_EMAIL` y `ADMIN_PASSWORD` = primer usuario (se crea al inicializar la base)
+4. Healthcheck: `GET /up`.
+
+Al arrancar, el contenedor corre `bin/rails db:prepare`: crea las tablas y, la primera vez,
+carga el catálogo de productos (con precio 0, para cargarlos desde la app) y el usuario admin.
+
+Coolify termina SSL en su proxy; la app asume HTTPS. Para probar la imagen sin HTTPS:
+`FORCE_SSL=false ASSUME_SSL=false`.

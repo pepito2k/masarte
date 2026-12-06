@@ -1,0 +1,6 @@
+<% content_for :title, "Editar producto" %>
+<%= page_header "Editar producto", back: products_path %>
+<%= render "form", product: @product %>
+<div class="actions-stack">
+  <%= button_to "Eliminar producto", product_path(@product), method: :delete, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Eliminar #{@product.name}?" } } %>
+</div>

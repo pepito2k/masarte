@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+  <head>
+    <title><%= [content_for(:title), "Masarte"].compact.join(" · ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#F4EADC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Masarte">
+    <meta name="application-name" content="Masarte">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= render "shared/fonts" %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <div class="shell">
+      <nav class="tabbar" aria-label="Secciones">
+        <%= link_to root_path, class: "tabbar__brand" do %>
+          <%= render "shared/oven_mark" %>
+          <span class="tabbar__brand-name">Masarte</span>
+          <span class="tabbar__brand-tag">El arte de hacer cosas ricas.</span>
+        <% end %>
+        <%= nav_item "Inicio", root_path, :home, controller_name == "dashboard" %>
+        <%= nav_item "Pedidos", orders_path, :orders, controller_name == "orders" %>
+        <%= nav_item "Clientes", clients_path, :clients, controller_name == "clients" %>
+        <%= nav_item "Productos", products_path, :products, controller_name == "products" %>
+        <%= nav_item "Cobros", payments_path, :payments, controller_name == "payments" %>
+        <%= nav_item "Más", more_path, :more, controller_name.in?(%w[more users]) %>
+      </nav>
+
+      <main class="main" id="main">
+        <%= render "shared/flash" %>
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

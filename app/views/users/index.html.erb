@@ -1,0 +1,16 @@
+<% content_for :title, "Usuarios" %>
+<%= page_header "Usuarios", back: more_path do %>
+  <%= link_to new_user_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %>
+<% end %>
+<div class="list">
+  <% @users.each do |user| %>
+    <%= link_to edit_user_path(user), class: "row" do %>
+      <span class="avatar"><%= user.display_name[0].upcase %></span>
+      <span class="row__main">
+        <span class="row__title"><%= user.display_name %><%= " (vos)" if user == Current.user %></span>
+        <span class="row__meta"><%= user.email_address %></span>
+      </span>
+      <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+    <% end %>
+  <% end %>
+</div>

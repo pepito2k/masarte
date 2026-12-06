@@ -1,0 +1,28 @@
+<% content_for :title, "Cobros" %>
+<%= page_header "Cobros" do %>
+  <%= link_to new_payment_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Registrar<% end %>
+<% end %>
+
+<div class="day-picker">
+  <%= link_to payments_path(mes: @month.prev_month), class: "icon-btn", aria: { label: "Mes anterior" } do %><%= icon(:back) %><% end %>
+  <div class="day-picker__label">
+    <span class="day-picker__name"><%= l(@month, format: "%B %Y").capitalize %></span>
+  </div>
+  <%= link_to payments_path(mes: @month.next_month), class: "icon-btn", aria: { label: "Mes siguiente" } do %><%= icon(:chevron) %><% end %>
+</div>
+
+<div class="balance balance--ok">
+  <span class="balance__label">Cobrado en el mes</span>
+  <span class="balance__value"><%= pesos(@total) %></span>
+  <% if @by_method.any? %>
+    <span class="balance__hint"><%= @by_method.map { |m, v| "#{Payment::METHODS[m]} #{pesos(v)}" }.join(" · ") %></span>
+  <% end %>
+</div>
+
+<% if @payments.any? %>
+  <div class="list">
+    <%= render partial: "payments/payment_row", collection: @payments, as: :payment %>
+  </div>
+<% else %>
+  <div class="empty"><p class="script">No hay cobros este mes.</p></div>
+<% end %>

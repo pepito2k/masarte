@@ -1,0 +1,57 @@
+<% content_for :title, "Pedido ##{@order.number}" %>
+<%= page_header "Pedido ##{@order.number}", back: orders_path(fecha: @order.delivery_date) do %>
+  <%= link_to edit_order_path(@order), class: "icon-btn", aria: { label: "Editar" } do %><%= icon(:edit) %><% end %>
+<% end %>
+
+<div class="card order-head">
+  <div class="order-head__top">
+    <%= link_to @order.client.name, @order.client, class: "order-head__client" %>
+    <%= status_badge(@order) %>
+  </div>
+  <p class="order-head__meta"><%= icon(:truck, size: 16) %> <%= relative_day(@order.delivery_date) %> · <%= l(@order.delivery_date, format: "%d/%m/%Y") %></p>
+  <% if @order.client.address.present? %>
+    <p class="order-head__meta"><%= icon(:map, size: 16) %> <%= @order.client.address %><%= ", #{@order.client.zone}" if @order.client.zone.present? %></p>
+  <% end %>
+  <% if @order.notes.present? %><p class="note"><%= @order.notes %></p><% end %>
+</div>
+
+<div class="card ticket">
+  <% @items.each do |item| %>
+    <div class="ticket__line">
+      <span class="ticket__qty"><%= qty(item.quantity) %></span>
+      <span class="ticket__name"><%= item.product.name %><small><%= pesos(item.unit_price) %> c/u</small></span>
+      <span class="ticket__sub"><%= pesos(item.subtotal) %></span>
+    </div>
+  <% end %>
+  <div class="ticket__total">
+    <span>Total</span>
+    <span><%= pesos(@order.total) %></span>
+  </div>
+  <% if @order.entregado? %>
+    <div class="ticket__paid">
+      <span><%= @order.paid? ? "Cobrado" : "Cobrado #{pesos(@order.paid_amount)}" %></span>
+      <% unless @order.paid? %><span class="amount--debt">Debe <%= pesos(@order.outstanding) %></span><% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="actions-stack">
+  <% if @order.pendiente? %>
+    <%= button_to deliver_order_path(@order), method: :patch, params: { cobrar: 1, metodo: "efectivo" }, class: "btn btn--primary btn--block" do %><%= icon(:check, size: 18) %> Entregado y cobrado en efectivo<% end %>
+    <%= button_to deliver_order_path(@order), method: :patch, class: "btn btn--ghost btn--block" do %><%= icon(:truck, size: 18) %> Entregado, queda a cuenta<% end %>
+  <% elsif @order.entregado? %>
+    <% unless @order.paid? %>
+      <%= link_to new_payment_path(pedido: @order), class: "btn btn--primary btn--block" do %><%= icon(:payments, size: 18) %> Registrar cobro<% end %>
+    <% end %>
+    <%= button_to "Volver a pendiente", reopen_order_path(@order), method: :patch, class: "btn btn--text btn--block" %>
+  <% else %>
+    <%= button_to "Reactivar pedido", reopen_order_path(@order), method: :patch, class: "btn btn--ghost btn--block" %>
+  <% end %>
+  <%= link_to new_order_path(cliente: @order.client), class: "btn btn--text btn--block" do %>Nuevo pedido para <%= @order.client.name %><% end %>
+  <% unless @order.cancelado? %>
+    <%= button_to "Cancelar pedido", cancel_order_path(@order), method: :patch, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Cancelar este pedido?" } } %>
+  <% end %>
+  <% if @order.cancelado? || @order.pendiente? %>
+    <%= button_to "Eliminar pedido", order_path(@order), method: :delete, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Eliminar el pedido? No se puede deshacer." } } %>
+  <% end %>
+</div>

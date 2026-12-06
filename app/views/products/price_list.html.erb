@@ -1,0 +1,23 @@
+<% content_for :title, "Lista de precios · Masarte" %>
+<div class="price-list">
+  <div class="price-list__toolbar no-print">
+    <%= link_to "← Volver", products_path, class: "link" %>
+    <button type="button" class="btn btn--primary btn--sm" onclick="window.print()">Imprimir o guardar PDF</button>
+  </div>
+  <%= image_tag "masarte-header.jpg", alt: "Masarte", class: "price-list__header" %>
+  <h1 class="price-list__title">Lista de precios</h1>
+  <p class="price-list__date">Vigente desde el <%= l(Date.current, format: "%-d de %B de %Y") %></p>
+  <% half = (@products.size / 2.0).ceil %>
+  <div class="price-list__cols">
+    <% [@products.first(half), @products.drop(half)].each do |col| %>
+      <table class="price-list__table">
+        <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+        <tbody>
+          <% col.each do |p| %>
+            <tr><td><%= p.name %><% if p.unit != "unidad" %> <small>(<%= p.unit_label.downcase %>)</small><% end %></td><td><%= p.price.zero? ? "$ ______" : pesos(p.price) %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<%= form_with model: product, class: "form" do |f| %>
+  <%= render "shared/errors", record: product %>
+  <div class="card">
+    <div class="field">
+      <%= f.label :name, "Nombre" %>
+      <%= f.text_field :name, required: true, autofocus: product.new_record? %>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :price, "Precio" %>
+        <div class="input-prefix"><span>$</span><%= f.number_field :price, value: product.price&.to_d&.to_s("F")&.delete_suffix(".0"), step: "0.01", min: 0, inputmode: "decimal", required: true %></div>
+      </div>
+      <div class="field">
+        <%= f.label :unit, "Se vende por" %>
+        <%= f.select :unit, Product::UNITS.invert %>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :category, "Categoría" %>
+        <%= f.text_field :category, list: "categories", placeholder: "Ej.: Galletas" %>
+        <datalist id="categories"><% Product.categories.each do |c| %><option value="<%= c %>"><% end %></datalist>
+      </div>
+      <div class="field">
+        <%= f.label :position, "Orden" %>
+        <%= f.number_field :position, inputmode: "numeric" %>
+      </div>
+    </div>
+    <label class="switch">
+      <%= f.check_box :active %>
+      <span>Disponible para pedidos</span>
+    </label>
+  </div>
+  <%= f.submit (product.persisted? ? "Guardar cambios" : "Crear producto"), class: "btn btn--primary btn--block" %>
+<% end %>

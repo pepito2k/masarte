@@ -1,0 +1,8 @@
+<%= link_to edit_payment_path(payment), class: "row" do %>
+  <span class="row__date"><%= fecha(payment.paid_on) %></span>
+  <span class="row__main">
+    <span class="row__title"><%= payment.client.name %></span>
+    <span class="row__meta"><%= payment.method_label %><%= " · Pedido ##{payment.order.number}" if payment.order %></span>
+  </span>
+  <span class="row__amount amount--credit"><%= pesos(payment.amount) %></span>
+<% end %>

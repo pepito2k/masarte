@@ -1,0 +1,6 @@
+<% content_for :title, "Editar cobro" %>
+<%= page_header "Editar cobro", back: client_path(@payment.client) %>
+<%= render "form", payment: @payment %>
+<div class="actions-stack">
+  <%= button_to "Eliminar cobro", payment_path(@payment), method: :delete, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Eliminar este cobro?" } } %>
+</div>

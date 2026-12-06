@@ -1,0 +1,36 @@
+<%= form_with model: payment, class: "form" do |f| %>
+  <%= render "shared/errors", record: payment %>
+  <div class="card">
+    <div class="field">
+      <%= f.label :client_id, "Cliente" %>
+      <%= f.collection_select :client_id, Client.alphabetical, :id, :name, { prompt: "Elegí un cliente" }, required: true %>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :amount, "Monto" %>
+        <div class="input-prefix input-prefix--big"><span>$</span><%= f.number_field :amount, value: payment.amount&.to_d&.to_s("F")&.delete_suffix(".0"), step: "0.01", min: 0, inputmode: "decimal", required: true, autofocus: payment.new_record? && payment.client.present? %></div>
+      </div>
+      <div class="field">
+        <%= f.label :paid_on, "Fecha" %>
+        <%= f.date_field :paid_on, required: true %>
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend>Forma de pago</legend>
+      <div class="pills">
+        <% Payment::METHODS.each do |value, label| %>
+          <label class="pill"><%= f.radio_button :payment_method, value %><span><%= label %></span></label>
+        <% end %>
+      </div>
+    </fieldset>
+    <% if payment.order %>
+      <%= f.hidden_field :order_id %>
+      <p class="note">Aplica al pedido #<%= payment.order.number %> (<%= pesos(payment.order.total) %>).</p>
+    <% end %>
+    <div class="field">
+      <%= f.label :notes, "Notas" %>
+      <%= f.text_area :notes, rows: 2, placeholder: "Nº de cheque, referencia de transferencia, etc." %>
+    </div>
+  </div>
+  <%= f.submit (payment.persisted? ? "Guardar cambios" : "Registrar cobro"), class: "btn btn--primary btn--block" %>
+<% end %>

@@ -1,0 +1,3 @@
+<% content_for :title, "Editar pedido" %>
+<%= page_header "Pedido ##{@order.number}", back: order_path(@order) %>
+<%= render "form", order: @order %>

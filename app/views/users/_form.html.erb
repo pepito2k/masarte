@@ -1,0 +1,18 @@
+<%= form_with model: user, class: "form" do |f| %>
+  <%= render "shared/errors", record: user %>
+  <div class="card">
+    <div class="field">
+      <%= f.label :name, "Nombre" %>
+      <%= f.text_field :name %>
+    </div>
+    <div class="field">
+      <%= f.label :email_address, "Email" %>
+      <%= f.email_field :email_address, required: true, autocomplete: "off" %>
+    </div>
+    <div class="field">
+      <%= f.label :password, user.persisted? ? "Nueva contraseña (dejala vacía para no cambiarla)" : "Contraseña" %>
+      <%= f.password_field :password, required: user.new_record?, autocomplete: "new-password", minlength: 8, maxlength: 72 %>
+    </div>
+  </div>
+  <%= f.submit (user.persisted? ? "Guardar cambios" : "Crear usuario"), class: "btn btn--primary btn--block" %>
+<% end %>

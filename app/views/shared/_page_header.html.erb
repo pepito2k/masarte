@@ -1,0 +1,7 @@
+<header class="page-header">
+  <% if back %>
+    <%= link_to back, class: "page-header__back", aria: { label: "Volver" } do %><%= icon(:back) %><% end %>
+  <% end %>
+  <h1 class="page-header__title"><%= title %></h1>
+  <% if actions.present? %><div class="page-header__actions"><%= actions %></div><% end %>
+</header>

@@ -1,0 +1,23 @@
+<% show_date = local_assigns.fetch(:show_date, false) %>
+<% quick_deliver = local_assigns.fetch(:quick_deliver, false) %>
+<div class="row row--order <%= "is-#{order.status}" %>">
+  <%= link_to order, class: "row__link" do %>
+    <span class="row__main">
+      <span class="row__title"><%= order.client.name %></span>
+      <span class="row__meta">
+        #<%= order.number %>
+        <% if show_date %> · <%= relative_day(order.delivery_date) %><% end %>
+        <% if order.client.zone.present? %> · <%= order.client.zone %><% end %>
+      </span>
+    </span>
+    <span class="row__side">
+      <span class="row__amount"><%= pesos(order.total) %></span>
+      <%= status_badge(order) %>
+    </span>
+  <% end %>
+  <% if quick_deliver && order.pendiente? %>
+    <%= button_to deliver_order_path(order), method: :patch, class: "row__action", form: { data: { turbo_confirm: "¿Marcar el pedido de #{order.client.name} como entregado?" } }, aria: { label: "Marcar entregado" } do %>
+      <%= icon(:check, size: 20) %>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,40 @@
+<% content_for :title, "Pedidos" %>
+<%= page_header "Pedidos" do %>
+  <%= link_to new_order_path(fecha: (@view == "dia" ? @date : nil)), class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %>
+<% end %>
+
+<nav class="segmented" aria-label="Vista">
+  <%= link_to "Por día", orders_path(ver: "dia", fecha: @date), class: ("is-active" if @view == "dia") %>
+  <%= link_to "Pendientes", orders_path(ver: "pendientes"), class: ("is-active" if @view == "pendientes") %>
+  <%= link_to "Todos", orders_path(ver: "todos"), class: ("is-active" if @view == "todos") %>
+</nav>
+
+<% if @view == "dia" %>
+  <div class="day-picker">
+    <%= link_to orders_path(ver: "dia", fecha: @date - 1), class: "icon-btn", aria: { label: "Día anterior" } do %><%= icon(:back) %><% end %>
+    <%= form_with url: orders_path, method: :get, class: "day-picker__form", data: { controller: "autosubmit" } do |f| %>
+      <%= hidden_field_tag :ver, "dia" %>
+      <label class="day-picker__label">
+        <span class="day-picker__name"><%= relative_day(@date) %></span>
+        <span class="day-picker__date"><%= l(@date, format: "%d/%m/%Y") %></span>
+        <%= date_field_tag :fecha, @date, class: "day-picker__input", data: { action: "change->autosubmit#submit" }, aria: { label: "Elegir fecha" } %>
+      </label>
+    <% end %>
+    <%= link_to orders_path(ver: "dia", fecha: @date + 1), class: "icon-btn", aria: { label: "Día siguiente" } do %><%= icon(:chevron) %><% end %>
+  </div>
+  <% active = @orders.reject(&:cancelado?) %>
+  <% if active.any? %>
+    <p class="summary-line"><%= active.size %> <%= active.size == 1 ? "pedido" : "pedidos" %> · <%= pesos(active.sum(&:total)) %></p>
+  <% end %>
+<% end %>
+
+<% if @orders.any? %>
+  <div class="list">
+    <%= render partial: "orders/order_row", collection: @orders, as: :order, locals: { show_date: @view != "dia", quick_deliver: true } %>
+  </div>
+<% else %>
+  <div class="empty">
+    <p class="script"><%= @view == "pendientes" ? "No hay pedidos pendientes." : "No hay pedidos para mostrar." %></p>
+    <%= link_to "Cargar un pedido", new_order_path(fecha: (@view == "dia" ? @date : nil)), class: "link" %>
+  </div>
+<% end %>

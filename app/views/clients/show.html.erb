@@ -1,0 +1,80 @@
+<% content_for :title, @client.name %>
+<%= page_header @client.name, back: clients_path do %>
+  <%= link_to edit_client_path(@client), class: "icon-btn", aria: { label: "Editar cliente" } do %><%= icon(:edit) %><% end %>
+<% end %>
+
+<div class="card client-card">
+  <% if @client.contact_name.present? || @client.zone.present? %>
+    <p class="client-card__meta"><%= [@client.contact_name, @client.zone].compact_blank.join(" · ") %></p>
+  <% end %>
+  <% if @client.address.present? %>
+    <p class="client-card__meta"><%= icon(:map, size: 16) %> <%= @client.address %></p>
+  <% end %>
+  <% if @client.rut.present? %><p class="client-card__meta">RUT <%= @client.rut %></p><% end %>
+  <% unless @client.active? %><p class="badge badge--cancelado">Inactivo</p><% end %>
+
+  <div class="contact-actions">
+    <% if @client.phone.present? %>
+      <%= link_to "tel:#{@client.phone.gsub(/[^\d+]/, '')}", class: "chip" do %><%= icon(:phone, size: 18) %> Llamar<% end %>
+      <%= link_to "https://wa.me/#{@client.whatsapp_number}", class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:whatsapp, size: 18) %> WhatsApp<% end %>
+    <% end %>
+    <% if @client.address.present? %>
+      <%= link_to "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode([@client.address, @client.zone, 'Uruguay'].compact_blank.join(', '))}", class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:map, size: 18) %> Mapa<% end %>
+    <% end %>
+  </div>
+</div>
+
+<div class="balance <%= @balance.positive? ? 'balance--debt' : 'balance--ok' %>">
+  <span class="balance__label">Saldo de cuenta</span>
+  <span class="balance__value"><%= pesos(@balance) %></span>
+  <span class="balance__hint">
+    <% if @balance.positive? %>Nos debe<% elsif @balance.negative? %>Saldo a favor del cliente<% else %>Al día<% end %>
+  </span>
+</div>
+
+<div class="quick-actions">
+  <%= link_to new_order_path(cliente: @client), class: "btn btn--primary" do %><%= icon(:plus, size: 18) %> Pedido<% end %>
+  <%= link_to new_payment_path(cliente: @client), class: "btn btn--ghost" do %><%= icon(:payments, size: 18) %> Cobro<% end %>
+</div>
+
+<% if @pending_orders.any? %>
+  <section class="section">
+    <h2 class="section__title">Pedidos pendientes</h2>
+    <div class="list">
+      <%= render partial: "orders/order_row", collection: @pending_orders, as: :order, locals: { show_date: true } %>
+    </div>
+  </section>
+<% end %>
+
+<section class="section">
+  <h2 class="section__title">Movimientos</h2>
+  <% if @statement.any? %>
+    <div class="list">
+      <% @statement.each do |entry| %>
+        <% record = entry[:record] %>
+        <%= link_to (entry[:kind] == :order ? order_path(record) : edit_payment_path(record)), class: "row" do %>
+          <span class="row__date"><%= fecha(entry[:date]) %></span>
+          <span class="row__main">
+            <% if entry[:kind] == :order %>
+              <span class="row__title">Pedido #<%= record.number %></span>
+              <span class="row__meta">Entregado</span>
+            <% else %>
+              <span class="row__title">Cobro</span>
+              <span class="row__meta"><%= record.method_label %><%= " · #{record.notes.truncate(30)}" if record.notes.present? %></span>
+            <% end %>
+          </span>
+          <span class="row__amount <%= entry[:kind] == :payment ? 'amount--credit' : '' %>"><%= pesos(entry[:amount], sign: true) %></span>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty"><p class="script">Todavía no hay movimientos.</p></div>
+  <% end %>
+</section>
+
+<% if @client.notes.present? %>
+  <section class="section">
+    <h2 class="section__title">Notas</h2>
+    <p class="note"><%= simple_format(@client.notes) %></p>
+  </section>
+<% end %>

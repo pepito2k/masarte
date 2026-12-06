@@ -1,0 +1,6 @@
+<% content_for :title, "Registrar cobro" %>
+<%= page_header "Registrar cobro", back: (@payment.client ? client_path(@payment.client) : payments_path) %>
+<% if @payment.client && (balance = @payment.client.balance).positive? %>
+  <p class="summary-line"><%= @payment.client.name %> debe <strong><%= pesos(balance) %></strong></p>
+<% end %>
+<%= render "form", payment: @payment %>

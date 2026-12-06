@@ -1,0 +1,47 @@
+<%= form_with model: client, class: "form" do |f| %>
+  <%= render "shared/errors", record: client %>
+  <div class="card">
+    <div class="field">
+      <%= f.label :name, "Nombre del comercio" %>
+      <%= f.text_field :name, required: true, autofocus: client.new_record?, placeholder: "Ej.: Almacén La Esquina" %>
+    </div>
+    <div class="field">
+      <%= f.label :contact_name, "Persona de contacto" %>
+      <%= f.text_field :contact_name %>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :phone, "Teléfono / celular" %>
+        <%= f.telephone_field :phone, inputmode: "tel", placeholder: "099 123 456" %>
+      </div>
+      <div class="field">
+        <%= f.label :zone, "Zona o barrio" %>
+        <%= f.text_field :zone, list: "zones" %>
+        <datalist id="zones"><% Client.where.not(zone: nil).distinct.order(:zone).pluck(:zone).each do |z| %><option value="<%= z %>"><% end %></datalist>
+      </div>
+    </div>
+    <div class="field">
+      <%= f.label :address, "Dirección" %>
+      <%= f.text_field :address %>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, inputmode: "email" %>
+      </div>
+      <div class="field">
+        <%= f.label :rut, "RUT" %>
+        <%= f.text_field :rut, inputmode: "numeric" %>
+      </div>
+    </div>
+    <div class="field">
+      <%= f.label :notes, "Notas" %>
+      <%= f.text_area :notes, rows: 3, placeholder: "Horarios de entrega, días de reparto, etc." %>
+    </div>
+    <label class="switch">
+      <%= f.check_box :active %>
+      <span>Cliente activo</span>
+    </label>
+  </div>
+  <%= f.submit (client.persisted? ? "Guardar cambios" : "Crear cliente"), class: "btn btn--primary btn--block" %>
+<% end %>

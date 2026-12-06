@@ -1,0 +1,92 @@
+<% content_for :title, "Inicio" %>
+
+<section class="hero">
+  <%= image_tag "masarte-header.jpg", alt: "Masarte. El arte de hacer cosas ricas. Tradición, creatividad y buen sabor.", class: "hero__img" %>
+</section>
+
+<div class="greeting">
+  <p class="script greeting__hello">¡Hola, <%= Current.user.display_name %>!</p>
+  <p class="greeting__date"><%= fecha(@today, :larga).capitalize %></p>
+</div>
+
+<div class="stats">
+  <%= link_to orders_path, class: "stat stat--accent" do %>
+    <span class="stat__label">Entregas de hoy</span>
+    <span class="stat__value"><%= @todays_orders.size %></span>
+    <span class="stat__hint"><%= @pending_today %> por entregar · <%= pesos(@todays_total) %></span>
+  <% end %>
+  <%= link_to clients_path(filtro: "deudores"), class: "stat" do %>
+    <span class="stat__label">Por cobrar</span>
+    <span class="stat__value"><%= pesos(@receivable) %></span>
+    <span class="stat__hint">en cuentas corrientes</span>
+  <% end %>
+  <%= link_to payments_path, class: "stat" do %>
+    <span class="stat__label">Cobrado en <%= l(@today, format: "%B") %></span>
+    <span class="stat__value"><%= pesos(@collected_month) %></span>
+    <span class="stat__hint">vendido <%= pesos(@sold_month) %></span>
+  <% end %>
+</div>
+
+<div class="quick-actions">
+  <%= link_to new_order_path(fecha: @today), class: "btn btn--primary" do %><%= icon(:plus, size: 18) %> Nuevo pedido<% end %>
+  <%= link_to new_payment_path, class: "btn btn--ghost" do %><%= icon(:payments, size: 18) %> Registrar cobro<% end %>
+</div>
+
+<% if @late_orders.any? %>
+  <section class="section">
+    <h2 class="section__title section__title--warn"><%= icon(:alert, size: 18) %> Atrasados</h2>
+    <div class="list">
+      <%= render partial: "orders/order_row", collection: @late_orders, as: :order, locals: { show_date: true } %>
+    </div>
+  </section>
+<% end %>
+
+<section class="section">
+  <div class="section__head">
+    <h2 class="section__title">Repartos de hoy</h2>
+    <%= link_to "Ver todo", orders_path, class: "link" %>
+  </div>
+  <% if @todays_orders.any? %>
+    <div class="list">
+      <%= render partial: "orders/order_row", collection: @todays_orders, as: :order, locals: { quick_deliver: true } %>
+    </div>
+  <% else %>
+    <div class="empty">
+      <p class="script">Hoy no hay repartos agendados.</p>
+      <%= link_to "Cargar un pedido", new_order_path(fecha: @today), class: "link" %>
+    </div>
+  <% end %>
+</section>
+
+<% if @debtors.any? %>
+  <section class="section">
+    <div class="section__head">
+      <h2 class="section__title">Saldos más altos</h2>
+      <%= link_to "Ver deudores", clients_path(filtro: "deudores"), class: "link" %>
+    </div>
+    <div class="list">
+      <% @debtors.each do |client| %>
+        <%= link_to client, class: "row" do %>
+          <span class="avatar"><%= client.initials %></span>
+          <span class="row__main">
+            <span class="row__title"><%= client.name %></span>
+            <span class="row__meta"><%= client.zone %></span>
+          </span>
+          <span class="row__amount amount--debt"><%= pesos(@balances[client.id]) %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<% if @recent_payments.any? %>
+  <section class="section">
+    <div class="section__head">
+      <h2 class="section__title">Últimos cobros</h2>
+      <%= link_to "Ver cobros", payments_path, class: "link" %>
+    </div>
+    <div class="list">
+      <%= render partial: "payments/payment_row", collection: @recent_payments, as: :payment %>
+    </div>
+  </section>
+<% end %>

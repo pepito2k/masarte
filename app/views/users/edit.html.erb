@@ -1,0 +1,8 @@
+<% content_for :title, "Editar usuario" %>
+<%= page_header "Editar usuario", back: users_path %>
+<%= render "form", user: @user %>
+<% unless @user == Current.user %>
+  <div class="actions-stack">
+    <%= button_to "Eliminar usuario", user_path(@user), method: :delete, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Eliminar a #{@user.display_name}?" } } %>
+  </div>
+<% end %>

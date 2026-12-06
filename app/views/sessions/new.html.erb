@@ -1,0 +1,18 @@
+<main class="auth__card">
+  <%= image_tag "masarte-logo.jpg", alt: "Masarte. El arte de hacer cosas ricas.", class: "auth__logo" %>
+  <p class="script auth__tagline">Tradición, creatividad y buen sabor.</p>
+
+  <% if flash[:alert] %><div class="flash flash--alert"><%= icon(:alert, size: 18) %><span><%= flash[:alert] %></span></div><% end %>
+
+  <%= form_with url: session_path, class: "form" do |form| %>
+    <div class="field">
+      <%= form.label :email_address, "Email" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address], inputmode: "email" %>
+    </div>
+    <div class="field">
+      <%= form.label :password, "Contraseña" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+    </div>
+    <%= form.submit "Ingresar", class: "btn btn--primary btn--block" %>
+  <% end %>
+</main>

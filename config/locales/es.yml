@@ -1,0 +1,46 @@
+es:
+  activerecord:
+    models:
+      client: Cliente
+      product: Producto
+      order: Pedido
+      order_item: Línea de pedido
+      payment: Cobro
+      user: Usuario
+    attributes:
+      client:
+        name: Nombre
+        contact_name: Contacto
+        phone: Teléfono
+        email: Email
+        address: Dirección
+        zone: Zona
+        rut: RUT
+        notes: Notas
+      product:
+        name: Nombre
+        category: Categoría
+        unit: Unidad
+        price: Precio
+        position: Orden
+      order:
+        client: Cliente
+        client_id: Cliente
+        delivery_date: Fecha de entrega
+        status: Estado
+        notes: Notas
+        items: Productos
+      order/items:
+        quantity: Cantidad
+        unit_price: Precio
+        product: Producto
+      payment:
+        client: Cliente
+        order: Pedido
+        amount: Monto
+        payment_method: Forma de pago
+        paid_on: Fecha
+      user:
+        name: Nombre
+        email_address: Email
+        password: Contraseña

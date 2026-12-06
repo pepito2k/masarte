@@ -1,0 +1,45 @@
+<% content_for :title, "Clientes" %>
+<%= page_header "Clientes" do %>
+  <%= link_to new_client_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %>
+<% end %>
+
+<%= form_with url: clients_path, method: :get, class: "search", data: { controller: "autosubmit", turbo_frame: "clients", turbo_action: "replace" } do %>
+  <%= hidden_field_tag :filtro, @filter %>
+  <%= icon(:search, size: 18) %>
+  <%= search_field_tag :q, params[:q], placeholder: "Buscar por nombre, contacto o zona", autocomplete: "off", data: { action: "input->autosubmit#debounced" }, aria: { label: "Buscar clientes" } %>
+<% end %>
+
+<nav class="segmented" aria-label="Filtro">
+  <%= link_to "Activos", clients_path(filtro: "activos", q: params[:q]), class: ("is-active" if @filter == "activos") %>
+  <%= link_to "Con saldo", clients_path(filtro: "deudores", q: params[:q]), class: ("is-active" if @filter == "deudores") %>
+  <%= link_to "Todos", clients_path(filtro: "todos", q: params[:q]), class: ("is-active" if @filter == "todos") %>
+</nav>
+
+<%= turbo_frame_tag "clients", target: "_top" do %>
+  <% if @clients.any? %>
+    <div class="list">
+      <% @clients.each do |client| %>
+        <% balance = @balances.fetch(client.id, 0) %>
+        <%= link_to client, class: ["row", ("is-inactive" unless client.active?)] do %>
+          <span class="avatar"><%= client.initials %></span>
+          <span class="row__main">
+            <span class="row__title"><%= client.name %></span>
+            <span class="row__meta"><%= [client.contact_name, client.zone].compact_blank.join(" · ").presence || "Sin datos de contacto" %><%= " · Inactivo" unless client.active? %></span>
+          </span>
+          <% if balance.positive? %>
+            <span class="row__amount amount--debt"><%= pesos(balance) %></span>
+          <% elsif balance.negative? %>
+            <span class="row__amount amount--credit"><%= pesos(balance) %></span>
+          <% else %>
+            <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty">
+      <p class="script">No encontramos clientes.</p>
+      <%= link_to "Agregar un cliente", new_client_path, class: "link" %>
+    </div>
+  <% end %>
+<% end %>

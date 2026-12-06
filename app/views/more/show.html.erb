@@ -1,0 +1,25 @@
+<% content_for :title, "Más" %>
+<div class="more-brand">
+  <%= image_tag "masarte-logo.jpg", alt: "Masarte. El arte de hacer cosas ricas.", class: "more-brand__logo" %>
+</div>
+<div class="list">
+  <%= link_to price_list_products_path, class: "row" do %>
+    <span class="row__icon"><%= icon(:print) %></span>
+    <span class="row__main"><span class="row__title">Lista de precios</span><span class="row__meta">Para imprimir o compartir en PDF</span></span>
+    <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
+  <%= link_to users_path, class: "row" do %>
+    <span class="row__icon"><%= icon(:users) %></span>
+    <span class="row__main"><span class="row__title">Usuarios</span><span class="row__meta">Quién puede entrar a la app</span></span>
+    <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
+  <%= link_to edit_user_path(Current.user), class: "row" do %>
+    <span class="row__icon"><%= icon(:edit) %></span>
+    <span class="row__main"><span class="row__title">Mi cuenta</span><span class="row__meta"><%= Current.user.email_address %></span></span>
+    <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
+</div>
+<div class="actions-stack">
+  <%= button_to session_path, method: :delete, class: "btn btn--ghost btn--block" do %><%= icon(:logout, size: 18) %> Cerrar sesión<% end %>
+</div>
+<p class="script footer-tag">Tradición, creatividad y buen sabor.</p>

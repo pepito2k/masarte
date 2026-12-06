@@ -1,0 +1,6 @@
+<% content_for :title, "Editar cliente" %>
+<%= page_header "Editar cliente", back: client_path(@client) %>
+<%= render "form", client: @client %>
+<div class="actions-stack">
+  <%= button_to "Eliminar cliente", client_path(@client), method: :delete, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Eliminar a #{@client.name}?" } } %>
+</div>

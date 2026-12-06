@@ -1,0 +1,6 @@
+<% flash.each do |type, message| %>
+  <div class="flash flash--<%= type %>" role="status" data-controller="flash">
+    <%= icon(type.to_s == "alert" ? :alert : :check, size: 18) %>
+    <span><%= message %></span>
+  </div>
+<% end %>

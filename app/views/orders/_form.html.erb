@@ -1,0 +1,52 @@
+<%= form_with model: order, class: "form", data: { controller: "order-form" } do |f| %>
+  <%= render "shared/errors", record: order %>
+
+  <div class="card">
+    <div class="field">
+      <%= f.label :client_id, "Cliente" %>
+      <%= f.collection_select :client_id, Client.active.alphabetical.or(Client.where(id: order.client_id)), :id, :name, { prompt: "Elegí un cliente" }, required: true %>
+    </div>
+    <div class="field">
+      <%= f.label :delivery_date, "Fecha de entrega" %>
+      <%= f.date_field :delivery_date, required: true %>
+    </div>
+  </div>
+
+  <h2 class="section__title">Productos</h2>
+  <div class="qty-list">
+    <% current_category = nil %>
+    <%= f.fields_for :items, @lines do |item_f| %>
+      <% product = item_f.object.product %>
+      <% if product.category.to_s != current_category.to_s %>
+        <% current_category = product.category %>
+        <p class="qty-list__group"><%= current_category.presence || "Otros" %></p>
+      <% end %>
+      <div class="qty-row <%= "has-qty" if item_f.object.quantity.to_d > 0 %>" data-order-form-target="line" data-price="<%= item_f.object.unit_price.to_d %>">
+        <%= item_f.hidden_field :id if item_f.object.persisted? %>
+        <%= item_f.hidden_field :product_id %>
+        <div class="qty-row__info">
+          <span class="qty-row__name"><%= product.name %></span>
+          <span class="qty-row__price"><%= pesos(item_f.object.unit_price) %> / <%= product.unit_label.downcase %></span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="stepper__btn" data-action="order-form#decrement" aria-label="Restar <%= product.name %>"><%= icon(:minus, size: 18) %></button>
+          <%= item_f.number_field :quantity, value: (item_f.object.quantity.to_d > 0 ? item_f.object.quantity.to_d.to_s("F").delete_suffix(".0") : ""), min: 0, step: "any", inputmode: "decimal", placeholder: "0", class: "stepper__input", data: { action: "input->order-form#recalc", order_form_target: "qty" }, aria: { label: "Cantidad de #{product.name}" } %>
+          <button type="button" class="stepper__btn" data-action="order-form#increment" aria-label="Sumar <%= product.name %>"><%= icon(:plus, size: 18) %></button>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="field">
+    <%= f.label :notes, "Notas" %>
+    <%= f.text_area :notes, rows: 2, placeholder: "Horario, indicaciones, etc." %>
+  </div>
+
+  <div class="sticky-total">
+    <div>
+      <span class="sticky-total__label">Total</span>
+      <span class="sticky-total__value" data-order-form-target="total"><%= pesos(order.items.sum { |i| i.quantity.to_d * i.unit_price.to_d }) %></span>
+    </div>
+    <%= f.submit (order.persisted? ? "Guardar cambios" : "Crear pedido"), class: "btn btn--primary" %>
+  </div>
+<% end %>

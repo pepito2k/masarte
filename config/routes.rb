@@ -1,0 +1,23 @@
+Rails.application.routes.draw do
+  resource :session
+
+  resources :clients
+  resources :products do
+    get :price_list, on: :collection
+  end
+  resources :orders do
+    member do
+      patch :deliver
+      patch :cancel
+      patch :reopen
+    end
+  end
+  resources :payments, except: :show
+  resources :users, except: :show
+  get "mas" => "more#show", as: :more
+
+  get "up" => "rails/health#show", as: :rails_health_check
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+
+  root "dashboard#show"
+end
