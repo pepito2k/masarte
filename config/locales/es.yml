@@ -17,6 +17,8 @@ es:
         zone: Zona
         rut: RUT
         notes: Notas
+        latitude: Latitud
+        longitude: Longitud
       product:
         name: Nombre
         category: Categoría

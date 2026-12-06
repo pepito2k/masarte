@@ -1,5 +1,5 @@
 class ClientsController < ApplicationController
-  before_action :set_client, only: %i[show edit update destroy]
+  before_action :set_client, only: %i[show edit update destroy locate]
 
   def index
     @filter = params[:filtro].presence || "activos"
@@ -42,6 +42,18 @@ class ClientsController < ApplicationController
     end
   end
 
+  # Guarda la ubicación tomada del GPS del celular desde la ficha del cliente.
+  def locate
+    if params[:quitar].present?
+      @client.update!(latitude: nil, longitude: nil, location_accuracy: nil)
+      redirect_to @client, notice: "Ubicación quitada.", status: :see_other
+    elsif @client.update(params.permit(:latitude, :longitude, :location_accuracy))
+      redirect_to @client, notice: "Ubicación guardada.", status: :see_other
+    else
+      redirect_to @client, alert: @client.errors.full_messages.to_sentence, status: :see_other
+    end
+  end
+
   def destroy
     if @client.destroy
       redirect_to clients_path, notice: "Cliente eliminado.", status: :see_other
@@ -56,6 +68,6 @@ class ClientsController < ApplicationController
     end
 
     def client_params
-      params.require(:client).permit(:name, :contact_name, :phone, :email, :address, :zone, :rut, :notes, :active)
+      params.require(:client).permit(:name, :contact_name, :phone, :email, :address, :zone, :rut, :notes, :active, :latitude, :longitude, :location_accuracy)
     end
 end

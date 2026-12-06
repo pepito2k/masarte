@@ -470,3 +470,19 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 
 .qty-row__result { color: var(--ember); font-weight: 700; margin-left: 4px; }
 .sticky-total .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+
+/* ---------- Ubicación ---------- */
+.geo-field__label { font-size: 14px; font-weight: 700; color: var(--brown-2); }
+.geo-field__value { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14.5px; }
+.geo-field__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.geo-status { display: block; color: var(--olive); font-weight: 600; }
+.geo-status--error { color: var(--red); }
+.geo-card {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 14px;
+  background: var(--paper); border: 1px dashed var(--line-strong); border-radius: var(--radius);
+}
+.geo-card__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.geo-card__title { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--brown); }
+.geo-card__meta { font-size: 13.5px; color: var(--muted); }
+.geo-card .btn { flex: none; }
+.geo-status[hidden] { display: none; }

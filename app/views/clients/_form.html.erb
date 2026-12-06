@@ -24,6 +24,18 @@
       <%= f.label :address, "Dirección" %>
       <%= f.text_field :address %>
     </div>
+    <div class="field geo-field" data-controller="geolocate">
+      <span class="geo-field__label">Ubicación GPS</span>
+      <%= f.hidden_field :latitude, data: { geolocate_target: "latitude" } %>
+      <%= f.hidden_field :longitude, data: { geolocate_target: "longitude" } %>
+      <%= f.hidden_field :location_accuracy, data: { geolocate_target: "accuracy" } %>
+      <span class="geo-field__value" data-geolocate-target="preview"><%= client.located? ? "#{client.latitude.round(6)}, #{client.longitude.round(6)}" : "Sin ubicación guardada" %></span>
+      <div class="geo-field__actions">
+        <button type="button" class="btn btn--ghost btn--sm" data-action="geolocate#locate" data-geolocate-target="button"><%= icon(:map, size: 18) %> Usar mi ubicación actual</button>
+        <% if client.located? %><button type="button" class="btn btn--text btn--sm btn--danger" data-action="geolocate#clear">Quitar</button><% end %>
+      </div>
+      <small class="hint geo-status" data-geolocate-target="status" role="status" hidden></small>
+    </div>
     <div class="field-row">
       <div class="field">
         <%= f.label :email, "Email" %>

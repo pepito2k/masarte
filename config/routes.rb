@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   resource :session
 
-  resources :clients
+  resources :clients do
+    patch :locate, on: :member
+  end
   resources :products do
     get :price_list, on: :collection
     resources :stock_movements, only: %i[index new create], path: "stock"

@@ -18,11 +18,33 @@
       <%= link_to "tel:#{@client.phone.gsub(/[^\d+]/, '')}", class: "chip" do %><%= icon(:phone, size: 18) %> Llamar<% end %>
       <%= link_to "https://wa.me/#{@client.whatsapp_number}", class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:whatsapp, size: 18) %> WhatsApp<% end %>
     <% end %>
-    <% if @client.address.present? %>
-      <%= link_to "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode([@client.address, @client.zone, 'Uruguay'].compact_blank.join(', '))}", class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:map, size: 18) %> Mapa<% end %>
+    <% if @client.located? %>
+      <%= link_to @client.directions_url, class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:truck, size: 18) %> Cómo llegar<% end %>
+    <% elsif @client.map_url %>
+      <%= link_to @client.map_url, class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:map, size: 18) %> Mapa<% end %>
     <% end %>
   </div>
 </div>
+
+<%= form_with url: locate_client_path(@client), method: :patch, class: "geo-card", data: { controller: "geolocate", geolocate_submit_value: true, geolocate_confirm_value: (@client.located? ? "¿Reemplazar la ubicación guardada por la actual?" : "") } do %>
+  <%= hidden_field_tag :latitude, nil, data: { geolocate_target: "latitude" } %>
+  <%= hidden_field_tag :longitude, nil, data: { geolocate_target: "longitude" } %>
+  <%= hidden_field_tag :location_accuracy, nil, data: { geolocate_target: "accuracy" } %>
+  <div class="geo-card__info">
+    <span class="geo-card__title"><%= icon(:map, size: 18) %> <%= @client.located? ? "Ubicación guardada" : "Sin ubicación GPS" %></span>
+    <span class="geo-card__meta">
+      <% if @client.located? %>
+        <%= link_to "#{@client.latitude.round(5)}, #{@client.longitude.round(5)}", @client.map_url, target: "_blank", rel: "noopener", class: "link" %>
+        <%= " · ±#{@client.location_accuracy} m" if @client.location_accuracy %>
+        <%= " · #{l(@client.located_at.to_date, format: '%d/%m/%Y')}" if @client.located_at %>
+      <% else %>
+        Si estás en el local, guardá dónde queda.
+      <% end %>
+    </span>
+    <small class="hint geo-status" data-geolocate-target="status" role="status" hidden></small>
+  </div>
+  <button type="button" class="btn btn--ghost btn--sm" data-action="geolocate#locate" data-geolocate-target="button"><%= @client.located? ? "Actualizar" : "Guardar aquí" %></button>
+<% end %>
 
 <div class="balance <%= @balance.positive? ? 'balance--debt' : 'balance--ok' %>">
   <span class="balance__label">Saldo de cuenta</span>

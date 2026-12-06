@@ -12,6 +12,9 @@
   <% if @order.client.address.present? %>
     <p class="order-head__meta"><%= icon(:map, size: 16) %> <%= @order.client.address %><%= ", #{@order.client.zone}" if @order.client.zone.present? %></p>
   <% end %>
+  <% if @order.client.located? %>
+    <p class="order-head__meta"><%= link_to @order.client.directions_url, class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:truck, size: 16) %> Cómo llegar<% end %></p>
+  <% end %>
   <% if @order.notes.present? %><p class="note"><%= @order.notes %></p><% end %>
 </div>
 

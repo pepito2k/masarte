@@ -23,6 +23,9 @@ Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en devel
   con botones +/− para cargar cantidades rápido desde el celular. Un pedido se marca
   "entregado y cobrado" o "entregado, queda a cuenta".
 - **Clientes**: datos de contacto (llamar, WhatsApp, mapa), saldo de cuenta corriente y movimientos.
+  Botón para guardar la ubicación GPS del celular ("Guardar aquí" en la ficha o "Usar mi ubicación
+  actual" al editar); con ubicación, el cliente y sus pedidos muestran "Cómo llegar". El navegador
+  sólo da la ubicación por HTTPS (o en localhost).
 - **Productos**: catálogo por categoría, precio y unidad. Lista de precios imprimible / PDF.
 - **Stock**: cada producto tiene stock y un historial de movimientos. Se suma con "Ingreso",
   se corrige con "Ajustar conteo" y baja solo cuando un pedido se entrega (si el pedido se edita,
