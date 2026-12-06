@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resources :clients
   resources :products do
     get :price_list, on: :collection
+    resources :stock_movements, only: %i[index new create], path: "stock"
   end
   resources :orders do
     member do

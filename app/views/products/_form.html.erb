@@ -26,6 +26,18 @@
         <%= f.number_field :position, inputmode: "numeric" %>
       </div>
     </div>
+    <div class="field-row">
+      <% if product.new_record? %>
+        <div class="field">
+          <%= label_tag "product[initial_stock]", "Stock inicial" %>
+          <%= number_field_tag "product[initial_stock]", params.dig(:product, :initial_stock), step: "any", min: 0, inputmode: "decimal", placeholder: "0" %>
+        </div>
+      <% end %>
+      <div class="field">
+        <%= f.label :min_stock, "Stock mínimo (aviso)" %>
+        <%= f.number_field :min_stock, value: product.min_stock.to_d.to_s("F").delete_suffix(".0"), step: "any", min: 0, inputmode: "decimal" %>
+      </div>
+    </div>
     <label class="switch">
       <%= f.check_box :active %>
       <span>Disponible para pedidos</span>

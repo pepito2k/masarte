@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_205000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -78,6 +78,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_205000) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "stock_quantity", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "min_stock", precision: 12, scale: 2, default: "0.0", null: false
     t.index ["name"], name: "index_products_on_name", unique: true
   end
 
@@ -88,6 +90,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_205000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "stock_movements", force: :cascade do |t|
+    t.bigint "product_id", null: false
+    t.bigint "order_id"
+    t.bigint "user_id"
+    t.string "kind", null: false
+    t.decimal "quantity", precision: 12, scale: 2, null: false
+    t.decimal "balance_after", precision: 12, scale: 2
+    t.string "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_stock_movements_on_order_id"
+    t.index ["product_id", "created_at"], name: "index_stock_movements_on_product_id_and_created_at"
+    t.index ["product_id"], name: "index_stock_movements_on_product_id"
+    t.index ["user_id"], name: "index_stock_movements_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -105,4 +123,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_205000) do
   add_foreign_key "payments", "clients"
   add_foreign_key "payments", "orders"
   add_foreign_key "sessions", "users"
+  add_foreign_key "stock_movements", "orders"
+  add_foreign_key "stock_movements", "products"
+  add_foreign_key "stock_movements", "users"
 end

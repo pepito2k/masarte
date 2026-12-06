@@ -434,3 +434,36 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Stock ---------- */
+.stock-pill {
+  flex: none; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums;
+  background: var(--olive-soft); color: var(--olive);
+}
+.stock-pill--bajo { background: var(--ember-soft); color: #9A4012; }
+.stock-pill--agotado { background: var(--red-soft); color: var(--red); }
+.badge--stock-ok { background: var(--olive-soft); color: var(--olive); }
+.badge--stock-bajo { background: var(--ember-soft); color: #9A4012; }
+.badge--stock-agotado { background: var(--red-soft); color: var(--red); }
+
+.stock-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 4px;
+}
+.stock-card__main { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px 14px; background: var(--olive-soft); color: var(--olive); }
+.stock-card--bajo .stock-card__main { background: var(--ember-soft); color: var(--ember); }
+.stock-card--agotado .stock-card__main { background: var(--red-soft); color: var(--red); }
+.stock-card__value { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.05; color: var(--brown); font-variant-numeric: tabular-nums; }
+.stock-card__value small { font-size: 20px; color: var(--brown-2); }
+.stock-card__facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+.stock-card__facts > div { padding: 10px 8px; text-align: center; border-left: 1px solid var(--line); }
+.stock-card__facts > div:first-child { border-left: 0; }
+.stock-card__facts dt { font-size: 12px; color: var(--muted); font-weight: 600; }
+.stock-card__facts dd { margin: 2px 0 0; font-weight: 800; color: var(--brown); font-variant-numeric: tabular-nums; }
+
+.qty-row__stock--bajo { color: #9A4012; font-weight: 700; }
+.qty-row__stock--agotado { color: var(--red); font-weight: 700; }
+.summary-line--left { text-align: left; margin-top: -6px; }
+.hint { color: var(--muted); font-size: 13px; }
+.input-big { font-family: var(--font-display); font-weight: 700; font-size: 24px !important; }

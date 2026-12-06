@@ -1,0 +1,23 @@
+<% entrada = @kind == "entrada" %>
+<% content_for :title, entrada ? "Ingreso de stock" : "Ajustar conteo" %>
+<%= page_header (entrada ? "Ingreso de stock" : "Ajustar conteo"), back: product_path(@product) %>
+
+<p class="summary-line summary-line--left"><strong><%= @product.name %></strong> · stock actual <%= stock_amount(@product) %></p>
+
+<% if @error %><div class="flash flash--alert" role="alert"><%= icon(:alert, size: 18) %><span><%= @error %></span></div><% end %>
+
+<%= form_with url: product_stock_movements_path(@product), class: "form" do |f| %>
+  <%= hidden_field_tag :tipo, @kind %>
+  <div class="card">
+    <div class="field">
+      <%= label_tag :cantidad, entrada ? "Cantidad que entra (#{@product.unit_label.downcase})" : "Cantidad contada (#{@product.unit_label.downcase})" %>
+      <%= number_field_tag :cantidad, params[:cantidad], step: "any", min: 0, inputmode: "decimal", required: true, autofocus: true, class: "input-big" %>
+      <% unless entrada %><small class="hint">Lo que hay hoy en el depósito. La diferencia queda registrada como ajuste.</small><% end %>
+    </div>
+    <div class="field">
+      <%= label_tag :notas, "Notas" %>
+      <%= text_field_tag :notas, params[:notas], placeholder: (entrada ? "Ej.: horneada del lunes, compra a proveedor" : "Ej.: mermas, roturas") %>
+    </div>
+  </div>
+  <%= submit_tag (entrada ? "Sumar al stock" : "Guardar conteo"), class: "btn btn--primary btn--block" %>
+<% end %>

@@ -26,7 +26,7 @@
         <%= item_f.hidden_field :product_id %>
         <div class="qty-row__info">
           <span class="qty-row__name"><%= product.name %></span>
-          <span class="qty-row__price"><%= pesos(item_f.object.unit_price) %> / <%= product.unit_label.downcase %></span>
+          <span class="qty-row__price"><%= pesos(item_f.object.unit_price) %> / <%= product.unit_label.downcase %> · <span class="qty-row__stock qty-row__stock--<%= product.stock_status %>">stock <%= qty(product.stock_quantity) %></span></span>
         </div>
         <div class="stepper">
           <button type="button" class="stepper__btn" data-action="order-form#decrement" aria-label="Restar <%= product.name %>"><%= icon(:minus, size: 18) %></button>

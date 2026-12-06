@@ -58,6 +58,26 @@
   <% end %>
 </section>
 
+<% if @low_stock.any? %>
+  <section class="section">
+    <div class="section__head">
+      <h2 class="section__title section__title--warn"><%= icon(:box, size: 18) %> Stock bajo</h2>
+      <%= link_to "Ver productos", products_path(filtro: "bajo"), class: "link" %>
+    </div>
+    <div class="list">
+      <% @low_stock.each do |product| %>
+        <%= link_to product, class: "row" do %>
+          <span class="row__main">
+            <span class="row__title"><%= product.name %></span>
+            <span class="row__meta"><%= product.min_stock.positive? ? "Mínimo #{stock_amount(product, product.min_stock)}" : product.category %></span>
+          </span>
+          <span class="stock-pill stock-pill--<%= product.stock_status %>"><%= stock_amount(product) %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
 <% if @debtors.any? %>
   <section class="section">
     <div class="section__head">

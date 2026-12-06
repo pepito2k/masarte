@@ -8,6 +8,7 @@ class Order < ApplicationRecord
   belongs_to :client
   has_many :items, class_name: "OrderItem", dependent: :destroy, inverse_of: :order
   has_many :payments, dependent: :nullify
+  has_many :stock_movements, dependent: :nullify
 
   accepts_nested_attributes_for :items, allow_destroy: true,
     reject_if: ->(attrs) { attrs["quantity"].to_d <= 0 && attrs["id"].blank? }
@@ -18,6 +19,8 @@ class Order < ApplicationRecord
 
   before_validation :drop_empty_items
   before_save :compute_total
+  after_save :sync_stock!
+  before_destroy -> { sync_stock!(force_zero: true) }
 
   scope :pending, -> { where(status: "pendiente") }
   scope :delivered, -> { where(status: "entregado") }
@@ -53,6 +56,24 @@ class Order < ApplicationRecord
 
   def paid?
     entregado? && outstanding.zero?
+  end
+
+  # El stock se descuenta cuando el pedido se entrega. Esto deja los
+  # movimientos del pedido iguales a lo entregado: si se edita, se
+  # vuelve a pendiente o se cancela, se registra la diferencia.
+  def sync_stock!(force_zero: false)
+    delivered = entregado? && !force_zero
+    target = Hash.new(0.to_d)
+    if delivered
+      items.reject(&:marked_for_destruction?).each { |i| target[i.product_id] -= i.quantity.to_d }
+    end
+    current = stock_movements.group(:product_id).sum(:quantity)
+    (target.keys | current.keys).each do |product_id|
+      diff = target[product_id] - current.fetch(product_id, 0).to_d
+      next if diff.zero?
+      Product.find(product_id).move_stock!(diff, kind: (diff.negative? ? "salida" : "devolucion"), order: self,
+                                          notes: "Pedido ##{number} · #{client.name}")
+    end
   end
 
   private

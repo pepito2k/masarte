@@ -5,8 +5,9 @@
 <% end %>
 
 <nav class="segmented" aria-label="Filtro">
-  <%= link_to "Activos", products_path, class: ("is-active" unless @show_inactive) %>
-  <%= link_to "Incluir inactivos", products_path(inactivos: 1), class: ("is-active" if @show_inactive) %>
+  <%= link_to "Activos", products_path, class: ("is-active" if @filter == "activos") %>
+  <%= link_to "Stock bajo", products_path(filtro: "bajo"), class: ("is-active" if @filter == "bajo") %>
+  <%= link_to "Todos", products_path(filtro: "todos"), class: ("is-active" if @filter == "todos") %>
 </nav>
 
 <% if @products.any? %>
@@ -15,12 +16,13 @@
       <h2 class="section__title"><%= category %></h2>
       <div class="list">
         <% products.each do |product| %>
-          <%= link_to edit_product_path(product), class: ["row", ("is-inactive" unless product.active?)] do %>
+          <% reserved = @reserved.fetch(product.id, 0) %>
+          <%= link_to product, class: ["row", ("is-inactive" unless product.active?)] do %>
             <span class="row__main">
               <span class="row__title"><%= product.name %></span>
-              <span class="row__meta">Por <%= product.unit_label.downcase %><%= " · Inactivo" unless product.active? %></span>
+              <span class="row__meta"><%= product.price.zero? ? "Sin precio" : "#{pesos(product.price)} / #{product.unit_label.downcase}" %><%= " · #{qty(reserved)} en pedidos" if reserved.positive? %><%= " · Inactivo" unless product.active? %></span>
             </span>
-            <span class="row__amount"><%= product.price.zero? ? "Sin precio" : pesos(product.price) %></span>
+            <span class="stock-pill stock-pill--<%= product.stock_status %>"><%= stock_amount(product) %></span>
           <% end %>
         <% end %>
       </div>
@@ -28,7 +30,7 @@
   <% end %>
 <% else %>
   <div class="empty">
-    <p class="script">Todavía no hay productos.</p>
-    <%= link_to "Agregar el primero", new_product_path, class: "link" %>
+    <p class="script"><%= @filter == "bajo" ? "Ningún producto con stock bajo." : "Todavía no hay productos." %></p>
+    <% unless @filter == "bajo" %><%= link_to "Agregar el primero", new_product_path, class: "link" %><% end %>
   </div>
 <% end %>

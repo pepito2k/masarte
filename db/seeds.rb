@@ -26,6 +26,13 @@ CATALOG.each do |category, unit, items|
   end
 end
 
+if demo && StockMovement.none?
+  Product.find_each do |p|
+    p.update!(min_stock: p.unit == "kg" ? 10 : 30)
+    p.move_stock!(p.unit == "kg" ? rand(30..80) : rand(110..320), kind: "entrada", notes: "Stock inicial")
+  end
+end
+
 admin_email = ENV.fetch("ADMIN_EMAIL", "admin@masarte.uy")
 admin_password = ENV["ADMIN_PASSWORD"] || (demo ? "masarte123" : nil)
 if admin_password && !User.exists?(email_address: admin_email)

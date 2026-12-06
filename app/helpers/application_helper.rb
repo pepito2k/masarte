@@ -31,6 +31,15 @@ module ApplicationHelper
     end
   end
 
+  def stock_amount(product, quantity = product.stock_quantity)
+    "#{qty(quantity)} #{product.unit_short}"
+  end
+
+  def stock_badge(product)
+    label = { "agotado" => (product.stock_quantity.negative? ? "Negativo" : "Sin stock"), "bajo" => "Stock bajo", "ok" => "En stock" }[product.stock_status]
+    tag.span(label, class: "badge badge--stock-#{product.stock_status}")
+  end
+
   def status_badge(order)
     tag.span(order.status_label, class: "badge badge--#{order.status}")
   end
@@ -74,6 +83,7 @@ module ApplicationHelper
     alert: '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
     minus: '<path d="M5 12h14"/>',
+    box: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
     truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'
   }.freeze
 end

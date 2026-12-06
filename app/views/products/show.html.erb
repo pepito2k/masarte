@@ -1,0 +1,50 @@
+<% content_for :title, @product.name %>
+<%= page_header @product.name, back: products_path do %>
+  <%= link_to edit_product_path(@product), class: "icon-btn", aria: { label: "Editar producto" } do %><%= icon(:edit) %><% end %>
+<% end %>
+
+<p class="summary-line summary-line--left">
+  <%= [@product.category, (@product.price.zero? ? "Sin precio" : "#{pesos(@product.price)} / #{@product.unit_label.downcase}")].compact_blank.join(" · ") %>
+  <%= " · Inactivo" unless @product.active? %>
+</p>
+
+<div class="stock-card stock-card--<%= @product.stock_status %>">
+  <div class="stock-card__main">
+    <span class="balance__label">Stock actual</span>
+    <span class="stock-card__value"><%= qty(@product.stock_quantity) %> <small><%= @product.unit_short %></small></span>
+    <%= stock_badge(@product) %>
+  </div>
+  <dl class="stock-card__facts">
+    <div><dt>En pedidos pendientes</dt><dd><%= stock_amount(@product, @reserved) %></dd></div>
+    <div><dt>Disponible</dt><dd class="<%= 'amount--debt' if (@product.stock_quantity - @reserved).negative? %>"><%= stock_amount(@product, @product.stock_quantity - @reserved) %></dd></div>
+    <div><dt>Mínimo</dt><dd><%= @product.min_stock.positive? ? stock_amount(@product, @product.min_stock) : "Sin definir" %></dd></div>
+  </dl>
+</div>
+
+<div class="quick-actions">
+  <%= link_to new_product_stock_movement_path(@product, tipo: "entrada"), class: "btn btn--primary" do %><%= icon(:plus, size: 18) %> Ingreso<% end %>
+  <%= link_to new_product_stock_movement_path(@product, tipo: "ajuste"), class: "btn btn--ghost" do %><%= icon(:box, size: 18) %> Ajustar conteo<% end %>
+</div>
+
+<section class="section">
+  <h2 class="section__title">Movimientos</h2>
+  <% if @movements.any? %>
+    <div class="list">
+      <% @movements.each do |m| %>
+        <%= content_tag (m.order ? :a : :div), class: "row", href: (order_path(m.order) if m.order) do %>
+          <span class="row__date"><%= fecha(m.created_at.to_date) %></span>
+          <span class="row__main">
+            <span class="row__title"><%= m.kind_label %></span>
+            <span class="row__meta"><%= [m.notes, m.user&.display_name].compact_blank.join(" · ") %></span>
+          </span>
+          <span class="row__side">
+            <span class="row__amount <%= m.quantity.positive? ? 'amount--credit' : 'amount--debt' %>"><%= m.quantity.positive? ? "+" : "−" %><%= qty(m.quantity.abs) %></span>
+            <% if m.balance_after %><span class="row__meta">queda <%= qty(m.balance_after) %></span><% end %>
+          </span>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty"><p class="script">Todavía no hay movimientos de stock.</p></div>
+  <% end %>
+</section>

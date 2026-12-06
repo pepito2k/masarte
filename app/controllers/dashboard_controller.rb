@@ -16,5 +16,6 @@ class DashboardController < ApplicationController
     @collected_month = Payment.where(paid_on: month).sum(:amount)
     @sold_month = Order.delivered.where(delivery_date: month).sum(:total)
     @recent_payments = Payment.recent.includes(:client).limit(5)
+    @low_stock = Product.low_stock.order(:stock_quantity).limit(6)
   end
 end
