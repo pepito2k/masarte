@@ -24,6 +24,10 @@ Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en devel
   "entregado y cobrado" o "entregado, queda a cuenta".
 - **Clientes**: datos de contacto (llamar, WhatsApp, mapa), saldo de cuenta corriente y movimientos.
 - **Productos**: catálogo por categoría, precio y unidad. Lista de precios imprimible / PDF.
+- **Stock**: cada producto tiene stock y un historial de movimientos. Se suma con "Ingreso",
+  se corrige con "Ajustar conteo" y baja solo cuando un pedido se entrega (si el pedido se edita,
+  vuelve a pendiente o se cancela, se registra la diferencia). Se ve lo reservado en pedidos
+  pendientes y hay aviso de stock bajo según el mínimo de cada producto.
 - **Cobros**: por mes, con totales por forma de pago. Pueden ir a cuenta o a un pedido.
 - **Usuarios**: alta de personas que pueden entrar.
 
