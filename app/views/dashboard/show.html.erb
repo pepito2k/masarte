@@ -62,7 +62,7 @@
   <section class="section">
     <div class="section__head">
       <h2 class="section__title section__title--warn"><%= icon(:box, size: 18) %> Stock bajo</h2>
-      <%= link_to "Ver productos", products_path(filtro: "bajo"), class: "link" %>
+      <%= link_to "Cargar stock", stock_path, class: "link" %>
     </div>
     <div class="list">
       <% @low_stock.each do |product| %>

@@ -13,6 +13,8 @@ Rails.application.routes.draw do
       patch :reopen
     end
   end
+  get "stock" => "stock#edit", as: :stock
+  post "stock" => "stock#update"
   resources :payments, except: :show
   resources :users, except: :show
   get "mas" => "more#show", as: :more

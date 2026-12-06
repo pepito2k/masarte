@@ -1,0 +1,52 @@
+<% ingreso = @mode == "ingreso" %>
+<% content_for :title, "Cargar stock" %>
+<%= page_header "Cargar stock", back: products_path %>
+
+<nav class="segmented" aria-label="Tipo de carga">
+  <%= link_to "Ingreso", stock_path(modo: "ingreso"), class: ("is-active" if ingreso) %>
+  <%= link_to "Conteo", stock_path(modo: "conteo"), class: ("is-active" if !ingreso) %>
+</nav>
+<p class="summary-line">
+  <%= ingreso ? "Anotá cuánto entra de cada producto. Se suma al stock actual." : "Anotá lo que hay contado. Los que dejes vacíos no cambian." %>
+</p>
+
+<%= form_with url: stock_path, class: "form", data: { controller: "stock-sheet", stock_sheet_mode_value: @mode } do |f| %>
+  <%= hidden_field_tag :modo, @mode %>
+  <div class="qty-list">
+    <% @products.group_by { |p| p.category.presence || "Otros" }.each do |category, products| %>
+      <p class="qty-list__group"><%= category %></p>
+      <% products.each do |product| %>
+        <div class="qty-row" data-stock-sheet-target="line" data-current="<%= product.stock_quantity.to_d %>">
+          <div class="qty-row__info">
+            <span class="qty-row__name"><%= product.name %></span>
+            <span class="qty-row__price">
+              <span class="qty-row__stock qty-row__stock--<%= product.stock_status %>">Hay <%= stock_amount(product) %></span>
+              <span class="qty-row__result" data-stock-sheet-target="result"></span>
+            </span>
+          </div>
+          <div class="stepper">
+            <button type="button" class="stepper__btn" data-action="stock-sheet#decrement" aria-label="Restar <%= product.name %>"><%= icon(:minus, size: 18) %></button>
+            <%= number_field_tag "cantidades[#{product.id}]", nil, min: 0, step: "any", inputmode: "decimal",
+                  placeholder: (ingreso ? "0" : qty(product.stock_quantity).delete(".").tr(",", ".")),
+                  class: "stepper__input", data: { action: "input->stock-sheet#recalc" },
+                  aria: { label: "#{ingreso ? 'Ingreso' : 'Conteo'} de #{product.name}" } %>
+            <button type="button" class="stepper__btn" data-action="stock-sheet#increment" aria-label="Sumar <%= product.name %>"><%= icon(:plus, size: 18) %></button>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="field">
+    <%= label_tag :notas, "Nota (opcional)" %>
+    <%= text_field_tag :notas, nil, placeholder: (ingreso ? "Ej.: horneada del lunes" : "Ej.: conteo de fin de mes") %>
+  </div>
+
+  <div class="sticky-total">
+    <div>
+      <span class="sticky-total__label"><%= ingreso ? "Ingreso" : "Conteo" %></span>
+      <span class="sticky-total__value" data-stock-sheet-target="count">0 productos</span>
+    </div>
+    <%= submit_tag "Guardar stock", class: "btn btn--primary", data: { stock_sheet_target: "submit" } %>
+  </div>
+<% end %>

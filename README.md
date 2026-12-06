@@ -27,7 +27,8 @@ Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en devel
 - **Stock**: cada producto tiene stock y un historial de movimientos. Se suma con "Ingreso",
   se corrige con "Ajustar conteo" y baja solo cuando un pedido se entrega (si el pedido se edita,
   vuelve a pendiente o se cancela, se registra la diferencia). Se ve lo reservado en pedidos
-  pendientes y hay aviso de stock bajo según el mínimo de cada producto.
+  pendientes y hay aviso de stock bajo según el mínimo de cada producto. La pantalla
+  **Cargar stock** (`/stock`) permite cargar ingresos o un conteo de todos los productos a la vez.
 - **Cobros**: por mes, con totales por forma de pago. Pueden ir a cuenta o a un pedido.
 - **Usuarios**: alta de personas que pueden entrar.
 

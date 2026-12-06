@@ -31,7 +31,7 @@
         <%= nav_item "Inicio", root_path, :home, controller_name == "dashboard" %>
         <%= nav_item "Pedidos", orders_path, :orders, controller_name == "orders" %>
         <%= nav_item "Clientes", clients_path, :clients, controller_name == "clients" %>
-        <%= nav_item "Productos", products_path, :products, controller_name == "products" %>
+        <%= nav_item "Productos", products_path, :products, controller_name.in?(%w[products stock stock_movements]) %>
         <%= nav_item "Cobros", payments_path, :payments, controller_name == "payments" %>
         <%= nav_item "Más", more_path, :more, controller_name.in?(%w[more users]) %>
       </nav>

@@ -115,7 +115,7 @@ button { font: inherit; }
   display: flex; align-items: center; gap: 8px;
   min-height: 52px; margin: 4px 0 12px;
 }
-.page-header__title { font-size: 28px; line-height: 1.1; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.page-header__title { font-size: 28px; line-height: 1.1; flex: 1; min-width: 0; overflow-wrap: break-word; }
 .page-header__back { margin-left: -8px; }
 .page-header__back, .icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
@@ -467,3 +467,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 .summary-line--left { text-align: left; margin-top: -6px; }
 .hint { color: var(--muted); font-size: 13px; }
 .input-big { font-family: var(--font-display); font-weight: 700; font-size: 24px !important; }
+
+.qty-row__result { color: var(--ember); font-weight: 700; margin-left: 4px; }
+.sticky-total .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }

@@ -3,6 +3,11 @@
   <%= image_tag "masarte-logo.jpg", alt: "Masarte. El arte de hacer cosas ricas.", class: "more-brand__logo" %>
 </div>
 <div class="list">
+  <%= link_to stock_path, class: "row" do %>
+    <span class="row__icon"><%= icon(:box) %></span>
+    <span class="row__main"><span class="row__title">Cargar stock</span><span class="row__meta">Ingreso o conteo de todos los productos</span></span>
+    <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
   <%= link_to price_list_products_path, class: "row" do %>
     <span class="row__icon"><%= icon(:print) %></span>
     <span class="row__main"><span class="row__title">Lista de precios</span><span class="row__meta">Para imprimir o compartir en PDF</span></span>
