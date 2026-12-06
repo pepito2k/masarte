@@ -41,18 +41,6 @@ class Client < ApplicationRecord
     latitude.present? && longitude.present?
   end
 
-  def map_url
-    if located?
-      "https://www.google.com/maps/search/?api=1&query=#{latitude},#{longitude}"
-    elsif address.present?
-      "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode([address, zone, "Uruguay"].compact_blank.join(", "))}"
-    end
-  end
-
-  def directions_url
-    "https://www.google.com/maps/dir/?api=1&destination=#{latitude},#{longitude}" if located?
-  end
-
   def initials
     name.split.first(2).map { |w| w[0] }.join.upcase
   end

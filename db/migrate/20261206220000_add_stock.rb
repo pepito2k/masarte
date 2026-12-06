@@ -13,6 +13,6 @@ class AddStock < ActiveRecord::Migration[8.1]
       t.string :notes
       t.timestamps
     end
-    add_index :stock_movements, [:product_id, :created_at]
+    add_index :stock_movements, [ :product_id, :created_at ]
   end
 end

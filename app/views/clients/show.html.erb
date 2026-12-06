@@ -19,9 +19,9 @@
       <%= link_to "https://wa.me/#{@client.whatsapp_number}", class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:whatsapp, size: 18) %> WhatsApp<% end %>
     <% end %>
     <% if @client.located? %>
-      <%= link_to @client.directions_url, class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:truck, size: 18) %> Cómo llegar<% end %>
-    <% elsif @client.map_url %>
-      <%= link_to @client.map_url, class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:map, size: 18) %> Mapa<% end %>
+      <%= link_to client_directions_url(@client), class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:truck, size: 18) %> Cómo llegar<% end %>
+    <% elsif client_map_url(@client) %>
+      <%= link_to client_map_url(@client), class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:map, size: 18) %> Mapa<% end %>
     <% end %>
   </div>
 </div>
@@ -34,7 +34,7 @@
     <span class="geo-card__title"><%= icon(:map, size: 18) %> <%= @client.located? ? "Ubicación guardada" : "Sin ubicación GPS" %></span>
     <span class="geo-card__meta">
       <% if @client.located? %>
-        <%= link_to "#{@client.latitude.round(5)}, #{@client.longitude.round(5)}", @client.map_url, target: "_blank", rel: "noopener", class: "link" %>
+        <%= link_to "#{@client.latitude.round(5)}, #{@client.longitude.round(5)}", client_map_url(@client), target: "_blank", rel: "noopener", class: "link" %>
         <%= " · ±#{@client.location_accuracy} m" if @client.location_accuracy %>
         <%= " · #{l(@client.located_at.to_date, format: '%d/%m/%Y')}" if @client.located_at %>
       <% else %>

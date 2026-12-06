@@ -26,7 +26,7 @@ class Product < ApplicationRecord
     delta = delta.to_d
     return if delta.zero?
     transaction do
-      self.class.where(id: id).update_all(["stock_quantity = stock_quantity + ?", delta])
+      self.class.where(id: id).update_all([ "stock_quantity = stock_quantity + ?", delta ])
       reload
       stock_movements.create!(kind: kind, quantity: delta, order: order, notes: notes,
                               user: Current.user, balance_after: stock_quantity)

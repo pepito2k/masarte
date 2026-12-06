@@ -35,7 +35,7 @@ module Masarte
     #
     config.time_zone = "America/Montevideo"
     config.i18n.default_locale = :es
-    config.i18n.available_locales = [:es]
+    config.i18n.available_locales = [ :es ]
     # config.eager_load_paths << Rails.root.join("extras")
 
     # Don't generate system test files.

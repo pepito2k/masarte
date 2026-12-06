@@ -14,7 +14,7 @@ class OrdersController < ApplicationController
   end
 
   def show
-    @items = @order.items.includes(:product).sort_by { |i| [i.product.category.to_s, i.product.position, i.product.name] }
+    @items = @order.items.includes(:product).sort_by { |i| [ i.product.category.to_s, i.product.position, i.product.name ] }
   end
 
   def new
@@ -91,7 +91,7 @@ class OrdersController < ApplicationController
       @lines = products.map do |product|
         existing[product.id] || @order.items.build(product: product, quantity: 0, unit_price: product.price)
       end
-      @lines.sort_by! { |i| [i.product.category.to_s, i.product.position, i.product.name] }
+      @lines.sort_by! { |i| [ i.product.category.to_s, i.product.position, i.product.name ] }
       @reserved = Product.reserved_quantities
     end
 end

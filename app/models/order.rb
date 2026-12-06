@@ -51,7 +51,7 @@ class Order < ApplicationRecord
   end
 
   def outstanding
-    [total - paid_amount, 0].max
+    [ total - paid_amount, 0 ].max
   end
 
   def paid?

@@ -31,6 +31,22 @@ module ApplicationHelper
     end
   end
 
+  # Enlaces a Google Maps armados sólo con números o texto codificado.
+  def client_map_url(client)
+    query =
+      if client.located?
+        "#{client.latitude.to_f},#{client.longitude.to_f}"
+      elsif client.address.present?
+        ERB::Util.url_encode([ client.address, client.zone, "Uruguay" ].compact_blank.join(", "))
+      end
+    "https://www.google.com/maps/search/?api=1&query=#{query}" if query
+  end
+
+  def client_directions_url(client)
+    return unless client.located?
+    "https://www.google.com/maps/dir/?api=1&destination=#{client.latitude.to_f},#{client.longitude.to_f}"
+  end
+
   def stock_amount(product, quantity = product.stock_quantity)
     "#{qty(quantity)} #{product.unit_short}"
   end
@@ -45,7 +61,7 @@ module ApplicationHelper
   end
 
   def nav_item(label, path, icon, active)
-    link_to path, class: ["tabbar__item", ("is-active" if active)], aria: { current: (active ? "page" : nil) } do
+    link_to path, class: [ "tabbar__item", ("is-active" if active) ], aria: { current: (active ? "page" : nil) } do
       safe_join([ icon(icon), tag.span(label) ])
     end
   end

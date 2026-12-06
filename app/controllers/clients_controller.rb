@@ -14,7 +14,7 @@ class ClientsController < ApplicationController
     @balance = @client.balance
     entries = @client.orders.delivered.map { |o| { date: o.delivery_date, kind: :order, record: o, amount: o.total } } +
               @client.payments.map { |p| { date: p.paid_on, kind: :payment, record: p, amount: -p.amount } }
-    @statement = entries.sort_by { |e| [e[:date], e[:kind] == :order ? 0 : 1, e[:record].id] }.reverse.first(30)
+    @statement = entries.sort_by { |e| [ e[:date], e[:kind] == :order ? 0 : 1, e[:record].id ] }.reverse.first(30)
     @pending_orders = @client.orders.pending.order(:delivery_date)
   end
 

@@ -14,7 +14,7 @@ class StockController < ApplicationController
       raw = raw.to_s.strip.tr(",", ".")
       next if raw.blank?
       return invalid("“#{raw}” no es una cantidad válida.") unless raw.match?(/\A\d+(\.\d+)?\z/)
-      [id.to_i, raw.to_d]
+      [ id.to_i, raw.to_d ]
     end
 
     changed = 0
