@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -54,6 +54,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_160000) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "subtotal", precision: 12, scale: 2, default: "0.0", null: false
+    t.string "discount_kind", default: "porcentaje", null: false
+    t.decimal "discount_value", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "discount_amount", precision: 12, scale: 2, default: "0.0", null: false
     t.index ["client_id"], name: "index_orders_on_client_id"
     t.index ["delivery_date"], name: "index_orders_on_delivery_date"
     t.index ["status"], name: "index_orders_on_status"

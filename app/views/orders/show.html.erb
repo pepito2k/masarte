@@ -26,6 +26,10 @@
       <span class="ticket__sub"><%= pesos(item.subtotal) %></span>
     </div>
   <% end %>
+  <% if @order.discount? %>
+    <div class="ticket__extra"><span>Subtotal</span><span><%= pesos(@order.subtotal) %></span></div>
+    <div class="ticket__extra ticket__extra--discount"><span><%= @order.discount_label %></span><span>−<%= pesos(@order.discount_amount) %></span></div>
+  <% end %>
   <div class="ticket__total">
     <span>Total</span>
     <span><%= pesos(@order.total) %></span>

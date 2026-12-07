@@ -5,6 +5,8 @@ class Order < ApplicationRecord
     "cancelado" => "Cancelado"
   }.freeze
 
+  DISCOUNT_KINDS = { "porcentaje" => "%", "monto" => "$" }.freeze
+
   belongs_to :client
   has_many :items, class_name: "OrderItem", dependent: :destroy, inverse_of: :order
   has_many :payments, dependent: :nullify
@@ -15,6 +17,10 @@ class Order < ApplicationRecord
 
   validates :delivery_date, presence: true
   validates :status, inclusion: { in: STATUSES.keys }
+  validates :discount_kind, inclusion: { in: DISCOUNT_KINDS.keys }
+  validates :discount_value, numericality: { greater_than_or_equal_to: 0 }
+  validates :discount_value, numericality: { less_than_or_equal_to: 100, message: "no puede ser más de 100%" }, if: -> { discount_kind == "porcentaje" }
+  validate :discount_not_above_subtotal
   validate :has_items
 
   before_validation :drop_empty_items
@@ -42,6 +48,14 @@ class Order < ApplicationRecord
 
   # Al entregar, la fecha del pedido pasa a ser el día real de entrega
   # para que la cuenta corriente quede ordenada.
+  def discount?
+    discount_amount.to_d.positive?
+  end
+
+  def discount_label
+    discount_kind == "porcentaje" ? "Descuento #{discount_value.to_d.to_s('F').delete_suffix('.0')}%" : "Descuento"
+  end
+
   def deliver!
     update!(status: "entregado", delivered_at: Time.current, delivery_date: Date.current)
   end
@@ -87,7 +101,25 @@ class Order < ApplicationRecord
       end
     end
 
+    def items_subtotal
+      items.reject(&:marked_for_destruction?).sum { |i| i.quantity.to_d * i.unit_price.to_d }
+    end
+
+    def computed_discount(base)
+      value = discount_value.to_d
+      amount = discount_kind == "porcentaje" ? (base * value / 100).round(2) : value
+      amount.clamp(0, base)
+    end
+
+    def discount_not_above_subtotal
+      if discount_kind == "monto" && discount_value.to_d > items_subtotal
+        errors.add(:discount_value, "no puede ser mayor que el subtotal del pedido")
+      end
+    end
+
     def compute_total
-      self.total = items.reject(&:marked_for_destruction?).sum { |i| i.quantity.to_d * i.unit_price.to_d }
+      self.subtotal = items_subtotal
+      self.discount_amount = computed_discount(subtotal)
+      self.total = subtotal - discount_amount
     end
 end

@@ -78,7 +78,7 @@ class OrdersController < ApplicationController
     end
 
     def order_params
-      params.require(:order).permit(:client_id, :delivery_date, :notes,
+      params.require(:order).permit(:client_id, :delivery_date, :notes, :discount_kind, :discount_value,
                                     items_attributes: %i[id product_id quantity])
     end
 

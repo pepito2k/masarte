@@ -37,6 +37,19 @@
     <% end %>
   </div>
 
+  <div class="card discount-card">
+    <div class="discount-card__row">
+      <span class="discount-card__label">Descuento</span>
+      <div class="pills pills--tight" role="radiogroup" aria-label="Tipo de descuento">
+        <% Order::DISCOUNT_KINDS.each do |value, label| %>
+          <label class="pill"><%= f.radio_button :discount_kind, value, data: { action: "order-form#recalc", order_form_target: "discountKind" } %><span><%= label %></span></label>
+        <% end %>
+      </div>
+      <%= f.number_field :discount_value, value: (order.discount_value.to_d.zero? ? "" : order.discount_value.to_d.to_s("F").delete_suffix(".0")), min: 0, step: "any", inputmode: "decimal", placeholder: "0", class: "discount-card__input", data: { action: "input->order-form#recalc", order_form_target: "discount" }, aria: { label: "Valor del descuento" } %>
+    </div>
+    <p class="discount-card__summary" data-order-form-target="breakdown"></p>
+  </div>
+
   <div class="field">
     <%= f.label :notes, "Notas" %>
     <%= f.text_area :notes, rows: 2, placeholder: "Horario, indicaciones, etc." %>
@@ -45,7 +58,7 @@
   <div class="sticky-total">
     <div>
       <span class="sticky-total__label">Total</span>
-      <span class="sticky-total__value" data-order-form-target="total"><%= pesos(order.items.sum { |i| i.quantity.to_d * i.unit_price.to_d }) %></span>
+      <span class="sticky-total__value" data-order-form-target="total"><%= pesos(order.total) %></span>
     </div>
     <%= f.submit (order.persisted? ? "Guardar cambios" : "Crear pedido"), class: "btn btn--primary" %>
   </div>

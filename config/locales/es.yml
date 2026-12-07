@@ -32,6 +32,8 @@ es:
         status: Estado
         notes: Notas
         items: Productos
+        discount_value: Descuento
+        discount_kind: Tipo de descuento
       order/items:
         quantity: Cantidad
         unit_price: Precio
