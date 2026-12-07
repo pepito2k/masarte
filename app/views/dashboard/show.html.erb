@@ -11,27 +11,27 @@
 
 <%= render "dashboard/goal", day: @goal_day, streak: @streak, thresholds: @thresholds %>
 
-<div class="stats">
-  <%= link_to orders_path, class: "stat stat--accent" do %>
-    <span class="stat__label">Entregas de hoy</span>
-    <span class="stat__value"><%= @todays_orders.size %></span>
-    <span class="stat__hint"><%= @pending_today %> por entregar · <%= pesos(@todays_total) %></span>
+<div class="kpis">
+  <%= link_to orders_path, class: "kpi#{' kpi--alert' if @pending_today.positive?}" do %>
+    <span class="kpi__label">Por entregar</span>
+    <span class="kpi__value"><%= @pending_today %><small>/<%= @todays_orders.size %></small></span>
+    <span class="kpi__hint"><%= @todays_orders.empty? ? "sin repartos" : (@pending_today.zero? ? "todo entregado" : "hoy") %></span>
   <% end %>
-  <%= link_to clients_path(filtro: "deudores"), class: "stat" do %>
-    <span class="stat__label">Por cobrar</span>
-    <span class="stat__value"><%= pesos(@receivable) %></span>
-    <span class="stat__hint">en cuentas corrientes</span>
+  <%= link_to clients_path(filtro: "deudores"), class: "kpi" do %>
+    <span class="kpi__label">Por cobrar</span>
+    <span class="kpi__value"><%= pesos(@receivable) %></span>
+    <span class="kpi__hint"><%= @debtors_count %> <%= @debtors_count == 1 ? "cliente" : "clientes" %></span>
   <% end %>
-  <%= link_to reports_path, class: "stat" do %>
-    <span class="stat__label">Cobrado en <%= l(@today, format: "%B") %></span>
-    <span class="stat__value"><%= pesos(@collected_month) %></span>
-    <span class="stat__hint">vendido <%= pesos(@sold_month) %></span>
+  <%= link_to reports_path, class: "kpi" do %>
+    <span class="kpi__label">Cobrado <%= l(@today, format: "%b").delete(".") %></span>
+    <span class="kpi__value"><%= pesos(@collected_month) %></span>
+    <span class="kpi__hint">vend. <%= pesos(@sold_month) %></span>
   <% end %>
 </div>
 
 <div class="quick-actions">
-  <%= link_to new_order_path(fecha: @today), class: "btn btn--primary" do %><%= icon(:plus, size: 18) %> Nuevo pedido<% end %>
-  <%= link_to new_payment_path, class: "btn btn--ghost" do %><%= icon(:payments, size: 18) %> Registrar cobro<% end %>
+  <%= link_to new_order_path(fecha: @today), class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo pedido<% end %>
+  <%= link_to new_payment_path, class: "btn btn--ghost btn--sm" do %><%= icon(:payments, size: 18) %> Registrar cobro<% end %>
 </div>
 
 <% if @late_orders.any? %>
@@ -46,6 +46,7 @@
 <section class="section">
   <div class="section__head">
     <h2 class="section__title">Repartos de hoy</h2>
+    <% if @todays_orders.any? %><span class="section__meta"><%= pesos(@todays_total) %></span><% end %>
     <%= link_to "Ver todo", orders_path, class: "link" %>
   </div>
   <% if @todays_orders.any? %>

@@ -1,7 +1,8 @@
 class DashboardController < ApplicationController
   def show
     @today = Date.current
-    @todays_orders = Order.for_day(@today).not_cancelled.includes(:client).order(:status, :id)
+    @todays_orders = Order.for_day(@today).not_cancelled.includes(:client)
+                          .order(Arel.sql("CASE orders.status WHEN 'pendiente' THEN 0 ELSE 1 END"), :id)
     @pending_today = @todays_orders.count(&:pendiente?)
     @todays_total = @todays_orders.sum(&:total)
     @late_orders = Order.pending.where(delivery_date: ...@today).includes(:client).order(:delivery_date)
@@ -11,6 +12,7 @@ class DashboardController < ApplicationController
     @debtors = Client.where(id: balances.select { |_, v| v.positive? }.keys)
                      .sort_by { |c| -balances[c.id] }.first(5)
     @balances = balances
+    @debtors_count = balances.count { |_, v| v.positive? }
 
     month = @today.all_month
     @collected_month = Payment.where(paid_on: month).sum(:amount)
