@@ -1,6 +1,37 @@
 <% content_for :title, "Ajustes" %>
 <%= page_header "Ajustes", back: more_path %>
 <%= form_with url: settings_path, method: :patch, class: "form" do |f| %>
+  <h2 class="section__title">Objetivo de ventas</h2>
+  <div class="card">
+    <div class="field">
+      <%= label_tag :daily_goal, "Objetivo diario" %>
+      <div class="input-prefix input-prefix--big"><span>$</span><%= number_field_tag :daily_goal, @daily_goal, min: 0, step: "any", inputmode: "decimal", placeholder: "0" %></div>
+      <small class="hint">Lo que querés vender (entregado) por día. Vacío o 0 desactiva las medallas.</small>
+    </div>
+    <details class="field details" <%= "open" if @weekday_goals.values.any?(&:present?) %>>
+      <summary>Distinto según el día de la semana</summary>
+      <small class="hint">Vacío usa el objetivo diario. Poné 0 en los días que no se reparte: no cortan la racha.</small>
+      <div class="weekday-goals">
+        <% SalesGoal::WEEKDAYS.each do |wday, name| %>
+          <label><span><%= name %></span>
+            <div class="input-prefix"><span>$</span><%= number_field_tag "goal_wday[#{wday}]", @weekday_goals[wday], min: 0, step: "any", inputmode: "decimal", placeholder: (@daily_goal.presence || "—") %></div>
+          </label>
+        <% end %>
+      </div>
+    </details>
+    <fieldset class="field">
+      <legend>Medallas (% del objetivo)</legend>
+      <div class="medal-thresholds">
+        <% SalesGoal::MEDALS.each do |medal, info| %>
+          <label><span><%= info[:emoji] %> <%= info[:label] %></span>
+            <div class="input-prefix"><%= number_field_tag "medal[#{medal}]", @thresholds[medal].to_s("F").delete_suffix(".0"), min: 1, step: "any", inputmode: "decimal" %><span>%</span></div>
+          </label>
+        <% end %>
+      </div>
+    </fieldset>
+  </div>
+
+  <h2 class="section__title">Lista de precios</h2>
   <div class="card">
     <div class="field">
       <%= label_tag :order_phones, "Teléfonos para pedidos" %>

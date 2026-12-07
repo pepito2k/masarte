@@ -18,9 +18,14 @@
     <span class="row__main"><span class="row__title">Lista de precios</span><span class="row__meta">Para imprimir o compartir en PDF</span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
   <% end %>
+  <%= link_to medals_path, class: "row" do %>
+    <span class="row__icon">🥇</span>
+    <span class="row__main"><span class="row__title">Medallas</span><span class="row__meta">Calendario de objetivos cumplidos y racha</span></span>
+    <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
   <%= link_to edit_settings_path, class: "row" do %>
     <span class="row__icon"><%= icon(:phone) %></span>
-    <span class="row__main"><span class="row__title">Ajustes</span><span class="row__meta">Teléfonos para pedidos de la lista de precios</span></span>
+    <span class="row__main"><span class="row__title">Ajustes</span><span class="row__meta">Objetivo diario, medallas y teléfonos de la lista de precios</span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
   <% end %>
   <%= link_to users_path, class: "row" do %>

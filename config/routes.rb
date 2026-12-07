@@ -21,6 +21,7 @@ Rails.application.routes.draw do
   resources :users, except: :show
   get "mas" => "more#show", as: :more
   get "reportes" => "reports#show", as: :reports
+  get "medallas" => "medals#show", as: :medals
   resource :settings, only: %i[edit update], path: "ajustes"
 
   get "up" => "rails/health#show", as: :rails_health_check

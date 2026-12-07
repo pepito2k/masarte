@@ -1,0 +1,48 @@
+<% content_for :title, "Medallas" %>
+<%= page_header "Medallas", back: root_path %>
+
+<% unless @configured %>
+  <div class="flash flash--alert"><%= icon(:alert, size: 18) %><span>Todavía no hay objetivo diario. <%= link_to "Configuralo en Ajustes", edit_settings_path, class: "link" %>.</span></div>
+<% end %>
+
+<div class="day-picker">
+  <%= link_to medals_path(mes: @month.prev_month.strftime("%Y-%m")), class: "icon-btn", aria: { label: "Mes anterior" } do %><%= icon(:back) %><% end %>
+  <div class="day-picker__label"><span class="day-picker__name"><%= l(@month, format: "%B %Y").capitalize %></span></div>
+  <% if @month < @today.beginning_of_month %>
+    <%= link_to medals_path(mes: @month.next_month.strftime("%Y-%m")), class: "icon-btn", aria: { label: "Mes siguiente" } do %><%= icon(:chevron) %><% end %>
+  <% else %>
+    <span class="icon-btn" aria-hidden="true"></span>
+  <% end %>
+</div>
+
+<div class="medal-summary">
+  <% SalesGoal::MEDALS.each do |medal, info| %>
+    <div class="medal-summary__item"><span class="medal-summary__emoji"><%= info[:emoji] %></span><strong><%= @counts[medal] %></strong><span><%= info[:label] %></span></div>
+  <% end %>
+  <div class="medal-summary__item"><span class="medal-summary__emoji">🔥</span><strong><%= @streak %></strong><span>Racha actual</span></div>
+</div>
+<% if @best_streak.positive? %><p class="summary-line">Mejor racha del mes: <%= @best_streak %> <%= @best_streak == 1 ? "día" : "días" %></p><% end %>
+
+<div class="calendar" role="grid" aria-label="Medallas de <%= l(@month, format: '%B') %>">
+  <% %w[L M M J V S D].each do |d| %><span class="calendar__dow" role="columnheader"><%= d %></span><% end %>
+  <% (@month.cwday - 1).times do %><span class="calendar__cell calendar__cell--blank"></span><% end %>
+  <% (@month..@month.end_of_month).each do |date| %>
+    <% day = @days[date] %>
+    <% classes = ["calendar__cell"]
+       classes << "is-today" if date == @today
+       classes << "is-future" if date > @today
+       classes << "is-off" if day&.day_off?
+       classes << "has-#{day.medal}" if day&.medal %>
+    <div class="<%= classes.join(' ') %>" role="gridcell"
+         title="<%= day ? (day.day_off? ? "Día libre · vendido #{pesos(day.sold)}" : "#{pesos(day.sold)} de #{pesos(day.goal)} (#{day.percent}%)") : '' %>">
+      <span class="calendar__num"><%= date.day %></span>
+      <% if day&.medal %>
+        <span class="calendar__medal"><%= SalesGoal::MEDALS[day.medal][:emoji] %></span>
+      <% elsif day && !day.day_off? && date < @today %>
+        <span class="calendar__miss">·</span>
+      <% end %>
+      <% if day && !day.day_off? && day.sold.positive? %><span class="calendar__pct"><%= day.percent %>%</span><% end %>
+    </div>
+  <% end %>
+</div>
+<p class="hint">Medallas sobre lo entregado cada día, con descuentos restados: 🥇 desde el <%= SalesGoal.thresholds["oro"].to_s("F").delete_suffix(".0") %>% del objetivo, 🥈 desde el <%= SalesGoal.thresholds["plata"].to_s("F").delete_suffix(".0") %>% y 🥉 desde el <%= SalesGoal.thresholds["bronce"].to_s("F").delete_suffix(".0") %>%.</p>

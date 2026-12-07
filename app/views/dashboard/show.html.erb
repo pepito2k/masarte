@@ -9,6 +9,8 @@
   <p class="greeting__date"><%= fecha(@today, :larga).capitalize %></p>
 </div>
 
+<%= render "dashboard/goal", day: @goal_day, streak: @streak, thresholds: @thresholds %>
+
 <div class="stats">
   <%= link_to orders_path, class: "stat stat--accent" do %>
     <span class="stat__label">Entregas de hoy</span>

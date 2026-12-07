@@ -37,6 +37,16 @@
   </div>
 </div>
 
+<% if @medal_counts %>
+  <%= link_to medals_path(mes: @report.to.strftime("%Y-%m")), class: "medal-strip" do %>
+    <span class="medal-strip__title">Medallas</span>
+    <% SalesGoal::MEDALS.each do |medal, info| %>
+      <span class="medal-strip__item"><%= info[:emoji] %> <strong><%= @medal_counts[medal] %></strong></span>
+    <% end %>
+    <%= icon(:chevron, size: 18) %>
+  <% end %>
+<% end %>
+
 <% if @report.orders_count.zero? %>
   <div class="empty section"><p class="script">No hay ventas entregadas en este período.</p></div>
 <% else %>

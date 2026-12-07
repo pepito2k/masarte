@@ -36,6 +36,12 @@ Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en devel
 - **Reportes** (`/reportes`, desde Más): ventas entregadas por período (hoy, semana, mes, mes anterior
   o rango), comparación con el período anterior, cobrado, descuentos y ventas por día, categoría,
   producto y cliente.
+- **Objetivo diario y medallas**: en Más → Ajustes se carga cuánto vender por día (puede variar
+  según el día de la semana; 0 = día libre, no corta la racha) y el % de cada medalla
+  (oro 100 %, plata 75 %, bronce 50 % por defecto). Inicio muestra la barra de avance, cuánto falta
+  para el oro, la racha de días con medalla y festeja al llegar al oro. **Medallas** (`/medallas`)
+  muestra el calendario del mes; Reportes cuenta las medallas del período. Se calcula con lo
+  entregado neto de descuentos, igual que Reportes. Sin objetivo cargado no aparece nada.
 - **Usuarios**: alta de personas que pueden entrar.
 
 El saldo de un cliente es lo entregado menos lo cobrado. Los pedidos pendientes o cancelados no suman.

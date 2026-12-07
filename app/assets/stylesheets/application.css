@@ -543,3 +543,84 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 
 .tabbar__item--desktop { display: none; }
 @media (min-width: 960px) { .tabbar__item--desktop { display: flex; } }
+
+/* ---------- Objetivo y medallas ---------- */
+.goal {
+  display: block; margin: 0 0 12px; padding: 14px 16px; border-radius: var(--radius);
+  background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.goal--empty { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--brown-2); border-style: dashed; box-shadow: none; }
+.goal--empty span { flex: 1; }
+.goal--oro { background: linear-gradient(135deg, #FFF6DA 0%, #FBE7B0 100%); border-color: #E9C766; }
+.goal--plata { background: linear-gradient(135deg, #FAFAF7 0%, #ECECE6 100%); border-color: #CFCFC6; }
+.goal--bronce { background: linear-gradient(135deg, #FFF1E6 0%, #F6D9C1 100%); border-color: #DDA77A; }
+.goal__head { display: flex; justify-content: space-between; align-items: center; }
+.goal__label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.goal__streak { font-size: 14px; font-weight: 800; color: var(--ember); }
+.goal__main { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
+.goal__medal { font-size: 40px; line-height: 1; }
+.goal--none .goal__medal { filter: grayscale(.3); opacity: .8; }
+.goal__amounts { display: flex; flex-direction: column; min-width: 0; }
+.goal__sold { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.05; color: var(--brown); }
+.goal__target { font-size: 13.5px; color: var(--muted); }
+.goal__bar { position: relative; height: 12px; border-radius: 12px; background: rgba(78, 37, 18, .1); margin: 28px 0 8px; }
+.goal__fill { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: linear-gradient(90deg, var(--ember-2), var(--ember)); transition: width .6s ease; }
+.goal--oro .goal__fill { background: linear-gradient(90deg, #E9B949, #C98F12); }
+.goal__tick { position: absolute; top: -20px; transform: translateX(-50%); font-size: 14px; line-height: 1; }
+.goal__tick::after { content: ""; position: absolute; left: 50%; top: 18px; width: 2px; height: 14px; background: rgba(255, 255, 255, .9); transform: translateX(-50%); }
+.goal__message { margin: 0; font-size: 14.5px; color: var(--brown-2); }
+.goal__message strong { color: var(--ember); }
+.goal--oro .goal__message { font-weight: 700; color: #7A5300; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.confetti span {
+  position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; opacity: .95;
+  animation-name: confetti-fall; animation-timing-function: cubic-bezier(.25, .6, .5, 1); animation-fill-mode: forwards;
+}
+@keyframes confetti-fall {
+  to { transform: translate(var(--drift), 105vh) rotate(var(--spin)); opacity: .9; }
+}
+
+.medal-strip {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 10px 14px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.medal-strip__title { flex: 1; font-weight: 700; color: var(--brown); }
+.medal-strip__item { font-size: 18px; }
+.medal-strip__item strong { font-size: 16px; color: var(--brown); }
+
+.medal-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 8px; }
+.medal-summary__item {
+  display: flex; flex-direction: column; align-items: center; padding: 10px 4px; border-radius: var(--radius-sm);
+  background: var(--paper); border: 1px solid var(--line); text-align: center;
+}
+.medal-summary__emoji { font-size: 24px; line-height: 1.1; }
+.medal-summary__item strong { font-family: var(--font-display); font-size: 22px; color: var(--brown); }
+.medal-summary__item span:last-child { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+.calendar {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0 10px; padding: 8px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.calendar__dow { text-align: center; font-size: 12px; font-weight: 800; color: var(--muted); padding: 4px 0; }
+.calendar__cell {
+  position: relative; aspect-ratio: 1 / 1.1; border-radius: 10px; background: #FFFDF9; border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0;
+}
+.calendar__cell--blank { background: none; border: 0; }
+.calendar__num { position: absolute; top: 3px; left: 5px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.calendar__medal { font-size: 22px; line-height: 1; margin-top: 6px; }
+.calendar__miss { color: var(--line-strong); font-size: 22px; line-height: 1; margin-top: 4px; }
+.calendar__pct { font-size: 10px; color: var(--muted); font-weight: 700; }
+.calendar__cell.is-today { border: 2px solid var(--ember); }
+.calendar__cell.is-future { opacity: .45; }
+.calendar__cell.is-off { background: var(--cream-2); }
+.calendar__cell.has-oro { background: #FFF3CF; border-color: #E9C766; }
+.calendar__cell.has-plata { background: #F3F3EE; border-color: #CFCFC6; }
+.calendar__cell.has-bronce { background: #FBE6D5; border-color: #DDA77A; }
+
+.details summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ember); }
+.weekday-goals, .medal-thresholds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.medal-thresholds { grid-template-columns: repeat(3, 1fr); }
+.weekday-goals label, .medal-thresholds label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--brown-2); }
+.input-prefix > span:last-child:not(:first-child) { padding-right: 12px; }

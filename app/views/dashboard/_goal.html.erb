@@ -1,0 +1,46 @@
+<% if day.nil? %>
+  <%= link_to edit_settings_path, class: "goal goal--empty" do %>
+    <span>🥇 Poné un objetivo diario de ventas y ganá medallas cada día.</span>
+    <%= icon(:chevron, size: 18) %>
+  <% end %>
+<% elsif day.day_off? %>
+  <%= link_to medals_path, class: "goal goal--empty" do %>
+    <span>Hoy es día libre: no hay objetivo de ventas.<% if streak.positive? %> 🔥 Racha de <%= streak %> <%= streak == 1 ? "día" : "días" %>.<% end %></span>
+    <%= icon(:chevron, size: 18) %>
+  <% end %>
+<% else %>
+  <% gold = thresholds["oro"]; pct = day.percent; scale = [ gold, 100 ].max %>
+  <% next_medal = SalesGoal::MEDALS.keys.reverse.find { |m| pct < thresholds[m] } %>
+  <%= link_to medals_path, class: "goal goal--#{day.medal || 'none'}",
+        data: (day.medal == "oro" ? { controller: "celebrate", celebrate_key_value: "oro-#{day.date}" } : {}) do %>
+    <div class="goal__head">
+      <span class="goal__label">Objetivo de hoy</span>
+      <% if streak.positive? %><span class="goal__streak">🔥 <%= streak %> <%= streak == 1 ? "día" : "días" %></span><% end %>
+    </div>
+    <div class="goal__main">
+      <span class="goal__medal" aria-hidden="true"><%= day.medal ? SalesGoal::MEDALS[day.medal][:emoji] : "🎯" %></span>
+      <span class="goal__amounts">
+        <span class="goal__sold"><%= pesos(day.sold) %></span>
+        <span class="goal__target">de <%= pesos(day.goal * gold / 100) %> para el oro · <%= pct %>%</span>
+      </span>
+    </div>
+    <div class="goal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="<%= gold.to_i %>" aria-valuenow="<%= pct %>" aria-label="Avance del objetivo">
+      <span class="goal__fill" style="width: <%= [ pct.to_d / scale * 100, 100 ].min.round(1) %>%"></span>
+      <% %w[bronce plata].each do |m| %>
+        <span class="goal__tick" style="left: <%= (thresholds[m] / scale * 100).round(1) %>%" title="<%= SalesGoal::MEDALS[m][:label] %>"><%= SalesGoal::MEDALS[m][:emoji] %></span>
+      <% end %>
+    </div>
+    <p class="goal__message">
+      <% if day.medal == "oro" %>
+        ¡Oro! Llegaste al objetivo de hoy. 🎉
+      <% else %>
+        <% missing_gold = day.goal * gold / 100 - day.sold %>
+        <% if next_medal && next_medal != "oro" %>
+          Te faltan <strong><%= pesos(day.goal * thresholds[next_medal] / 100 - day.sold) %></strong> para <%= next_medal == "plata" ? "la plata" : "el bronce" %> y <strong><%= pesos(missing_gold) %></strong> para el oro.
+        <% else %>
+          Te faltan <strong><%= pesos(missing_gold) %></strong> para el oro.
+        <% end %>
+      <% end %>
+    </p>
+  <% end %>
+<% end %>
