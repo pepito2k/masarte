@@ -9,14 +9,17 @@
     <%= image_tag "masarte-header.jpg", alt: "Masarte. El arte de hacer cosas ricas. Tradición, creatividad y buen sabor.", class: "price-sheet__header" %>
     <table class="price-sheet__table">
       <thead><tr><th scope="col">Producto</th><th scope="col">Precio</th></tr></thead>
-      <tbody>
-        <% @products.each do |product| %>
-          <tr>
-            <td><%= product.name %></td>
-            <td><%= product.price.zero? ? "$ ___" : pesos(product.price) %></td>
-          </tr>
-        <% end %>
-      </tbody>
+      <% @products.group_by { |p| p.category.presence || "Sin categoría" }.each do |category, products| %>
+        <tbody>
+          <tr class="price-sheet__category"><th scope="rowgroup" colspan="2"><%= category %></th></tr>
+          <% products.each do |product| %>
+            <tr>
+              <td><%= product.name %></td>
+              <td><%= product.price.zero? ? "$ ___" : pesos(product.price) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      <% end %>
     </table>
     <div class="price-sheet__bar"></div>
     <% if @phones.any? %>
