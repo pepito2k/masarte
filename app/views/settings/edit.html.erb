@@ -1,0 +1,12 @@
+<% content_for :title, "Ajustes" %>
+<%= page_header "Ajustes", back: more_path %>
+<%= form_with url: settings_path, method: :patch, class: "form" do |f| %>
+  <div class="card">
+    <div class="field">
+      <%= label_tag :order_phones, "Teléfonos para pedidos" %>
+      <%= text_area_tag :order_phones, @order_phones, rows: 3, placeholder: "094 123 456" %>
+      <small class="hint">Uno por línea. Aparecen al pie de la lista de precios, después de "Pedidos:". Si lo dejás vacío, el pie no se muestra.</small>
+    </div>
+  </div>
+  <%= submit_tag "Guardar", class: "btn btn--primary btn--block" %>
+<% end %>

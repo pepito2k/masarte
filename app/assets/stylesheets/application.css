@@ -413,22 +413,37 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 
 /* ---------- Lista de precios imprimible ---------- */
 .print-page { background: #fff; }
-.price-list { max-width: 820px; margin: 0 auto; padding: 16px; }
-.price-list__toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.price-list__header { width: 100%; }
-.price-list__title { text-align: center; font-family: var(--font-body); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: 22px; color: var(--brown-2); margin-top: 12px; }
-.price-list__date { text-align: center; color: var(--muted); margin: 2px 0 12px; font-size: 13px; }
-.price-list__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); }
-@media (max-width: 560px) { .price-list__cols { grid-template-columns: 1fr; } }
-.price-list__table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.price-list__table th { background: var(--brown); color: #fff; font-size: 12px; text-transform: uppercase; padding: 7px 10px; text-align: center; }
-.price-list__table td { padding: 7px 10px; border-bottom: 1px solid var(--line); }
-.price-list__table td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; width: 34%; border-left: 1px solid var(--line); }
-.price-list__table td small { color: var(--muted); }
-.price-list__table tbody tr:nth-child(odd) { background: #FFF8F0; }
+.price-list { max-width: 640px; margin: 0 auto; padding: 16px; }
+.price-list__toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+.price-sheet { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #2B1A10; }
+.price-sheet__header { width: 100%; display: block; margin-bottom: 8px; }
+.price-sheet__table { width: 100%; border-collapse: collapse; font-size: 19px; }
+.price-sheet__table th {
+  background: #5C2C14; color: #fff; font-weight: 700; font-size: 17px; letter-spacing: .02em;
+  text-transform: uppercase; padding: 12px 10px; text-align: center;
+}
+.price-sheet__table th + th { border-left: 1px solid #E6D5BE; }
+.price-sheet__table td { padding: 13px 18px; border-bottom: 1px solid #E6D5BE; }
+.price-sheet__table td:last-child {
+  width: 35%; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums;
+  border-left: 1px solid #E6D5BE;
+}
+.price-sheet__table tbody tr:nth-child(odd) { background: #FDF5EC; }
+.price-sheet__table tbody tr:nth-child(even) { background: #fff; }
+.price-sheet__bar { height: 22px; background: #5C2C14; }
+.price-sheet__footer {
+  display: flex; justify-content: space-around; flex-wrap: wrap; gap: 6px 18px;
+  margin: 10px 0 0; padding: 0 12px; font-weight: 700; font-size: 19px; color: #6B3A1F;
+}
+@media (max-width: 420px) {
+  .price-sheet__table { font-size: 16px; }
+  .price-sheet__table td { padding: 11px 12px; }
+  .price-sheet__footer { font-size: 16px; }
+}
 @media print {
   .no-print { display: none !important; }
-  .price-list { padding: 0; }
+  .price-list { padding: 0; max-width: 150mm; }
   @page { margin: 12mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

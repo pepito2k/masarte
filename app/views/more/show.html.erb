@@ -13,6 +13,11 @@
     <span class="row__main"><span class="row__title">Lista de precios</span><span class="row__meta">Para imprimir o compartir en PDF</span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
   <% end %>
+  <%= link_to edit_settings_path, class: "row" do %>
+    <span class="row__icon"><%= icon(:phone) %></span>
+    <span class="row__main"><span class="row__title">Ajustes</span><span class="row__meta">Teléfonos para pedidos de la lista de precios</span></span>
+    <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
   <%= link_to users_path, class: "row" do %>
     <span class="row__icon"><%= icon(:users) %></span>
     <span class="row__main"><span class="row__title">Usuarios</span><span class="row__meta">Quién puede entrar a la app</span></span>

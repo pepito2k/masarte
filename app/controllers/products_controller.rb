@@ -17,6 +17,7 @@ class ProductsController < ApplicationController
 
   def price_list
     @products = Product.active.ordered
+    @phones = Setting.order_phones
     render layout: "print"
   end
 
