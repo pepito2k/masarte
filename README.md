@@ -48,7 +48,11 @@ El saldo de un cliente es lo entregado menos lo cobrado. Los pedidos pendientes 
 4. Healthcheck: `GET /up`.
 
 Al arrancar, el contenedor corre `bin/rails db:prepare`: crea las tablas y, la primera vez,
-carga el catálogo de productos (con precio 0, para cargarlos desde la app) y el usuario admin.
+crea el usuario admin. Los productos se cargan desde la app (el catálogo de ejemplo sólo se usa en desarrollo).
+
+Si una base de producción quedó con los productos de ejemplo de una versión anterior:
+`bin/rails masarte:limpiar_productos_de_ejemplo` los lista, y con `CONFIRMAR=1` borra los que
+nunca se usaron (sin precio, stock, pedidos ni movimientos).
 
 Coolify termina SSL en su proxy; la app asume HTTPS. Para probar la imagen sin HTTPS:
 `FORCE_SSL=false ASSUME_SSL=false`.

@@ -1,27 +1,18 @@
-# Catálogo base tomado de la lista de precios de Masarte.
-# Los precios quedan en 0 en producción para cargarlos desde la app.
-CATALOG = [
-  [ "Galletas", "kg", [
-    [ "Marina con sal", 290 ], [ "Marina sin sal", 290 ], [ "Malteada con sal", 310 ], [ "Malteada sin sal", 310 ],
-    [ "Salvado", 320 ], [ "Glisines con sal", 340 ], [ "Glisines sin sal", 340 ], [ "Glisines de salvado", 360 ]
-  ] ],
-  [ "Dulces", "unidad", [
-    [ "Ojitos", 45 ], [ "Alfajores", 55 ], [ "Pastafrola", 380 ], [ "Plantillas", 260 ], [ "Pan dulce", 420 ], [ "Budines", 290 ]
-  ] ],
-  [ "Salados", "unidad", [
-    [ "Pizzeta", 70 ], [ "Sandwich", 95 ], [ "Torta jamón y queso", 450 ], [ "Pascualina", 480 ], [ "Pebetes", 40 ], [ "Milanesa", 160 ]
-  ] ]
-].freeze
+# Catálogo de ejemplo tomado de la lista de precios de Masarte.
+# Sólo se carga en desarrollo: en producción los productos se cargan desde la app.
+load Rails.root.join("db/seeds_catalog.rb") unless defined?(CATALOG)
 
 demo = Rails.env.development?
 
-CATALOG.each do |category, unit, items|
-  items.each_with_index do |(name, price), index|
-    Product.find_or_create_by!(name: name) do |p|
-      p.category = category
-      p.unit = unit
-      p.position = index
-      p.price = demo ? price : 0
+if demo
+  CATALOG.each do |category, unit, items|
+    items.each_with_index do |(name, price), index|
+      Product.find_or_create_by!(name: name) do |p|
+        p.category = category
+        p.unit = unit
+        p.position = index
+        p.price = price
+      end
     end
   end
 end
