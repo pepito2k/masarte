@@ -519,3 +519,27 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 .discount-card__summary:empty { display: none; }
 .ticket__extra { display: flex; justify-content: space-between; padding: 10px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ticket__extra--discount { color: var(--ember); font-weight: 700; }
+
+/* ---------- Reportes ---------- */
+.segmented--scroll { overflow-x: auto; scrollbar-width: none; }
+.segmented--scroll a { flex: 1 0 auto; white-space: nowrap; padding: 8px 12px; }
+.range-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+.range-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--brown-2); }
+.range-form input { min-height: 42px; padding: 6px 10px; }
+
+.bars {
+  display: flex; align-items: flex-end; gap: 3px; height: 160px; padding: 12px 10px 0;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.bars__col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bars__bar { width: 100%; max-width: 28px; min-height: 2px; background: var(--ember); border-radius: 4px 4px 0 0; }
+.bars__col.is-weekend .bars__bar { background: var(--ember-2); opacity: .75; }
+.bars__label { font-size: 10.5px; color: var(--muted); padding: 4px 0 6px; font-variant-numeric: tabular-nums; }
+.bars__max { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); text-align: right; }
+
+.row--meter .row__main { gap: 6px; }
+.meter { display: block; height: 6px; border-radius: 6px; background: var(--cream-2); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--ember); border-radius: 6px; }
+
+.tabbar__item--desktop { display: none; }
+@media (min-width: 960px) { .tabbar__item--desktop { display: flex; } }

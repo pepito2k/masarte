@@ -33,6 +33,9 @@ Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en devel
   pendientes y hay aviso de stock bajo según el mínimo de cada producto. La pantalla
   **Cargar stock** (`/stock`) permite cargar ingresos o un conteo de todos los productos a la vez.
 - **Cobros**: por mes, con totales por forma de pago. Pueden ir a cuenta o a un pedido.
+- **Reportes** (`/reportes`, desde Más): ventas entregadas por período (hoy, semana, mes, mes anterior
+  o rango), comparación con el período anterior, cobrado, descuentos y ventas por día, categoría,
+  producto y cliente.
 - **Usuarios**: alta de personas que pueden entrar.
 
 El saldo de un cliente es lo entregado menos lo cobrado. Los pedidos pendientes o cancelados no suman.

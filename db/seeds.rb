@@ -56,7 +56,7 @@ srand(42)
     order.save!
     next if offset >= 0
     order.deliver!
-    order.update_columns(delivered_at: date.to_time + 10.hours)
+    order.update_columns(delivered_at: date.to_time + 10.hours, delivery_date: date)
     if rand < 0.7
       order.payments.create!(client: client, amount: order.total, paid_on: date, payment_method: %w[efectivo efectivo transferencia].sample)
     end

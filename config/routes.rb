@@ -20,6 +20,7 @@ Rails.application.routes.draw do
   resources :payments, except: :show
   resources :users, except: :show
   get "mas" => "more#show", as: :more
+  get "reportes" => "reports#show", as: :reports
   resource :settings, only: %i[edit update], path: "ajustes"
 
   get "up" => "rails/health#show", as: :rails_health_check

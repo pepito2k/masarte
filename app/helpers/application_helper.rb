@@ -60,8 +60,8 @@ module ApplicationHelper
     tag.span(order.status_label, class: "badge badge--#{order.status}")
   end
 
-  def nav_item(label, path, icon, active)
-    link_to path, class: [ "tabbar__item", ("is-active" if active) ], aria: { current: (active ? "page" : nil) } do
+  def nav_item(label, path, icon, active, desktop_only: false)
+    link_to path, class: [ "tabbar__item", ("is-active" if active), ("tabbar__item--desktop" if desktop_only) ], aria: { current: (active ? "page" : nil) } do
       safe_join([ icon(icon), tag.span(label) ])
     end
   end
@@ -100,6 +100,7 @@ module ApplicationHelper
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
     minus: '<path d="M5 12h14"/>',
     box: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'
   }.freeze
 end

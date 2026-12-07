@@ -33,6 +33,7 @@
         <%= nav_item "Clientes", clients_path, :clients, controller_name == "clients" %>
         <%= nav_item "Productos", products_path, :products, controller_name.in?(%w[products stock stock_movements]) %>
         <%= nav_item "Cobros", payments_path, :payments, controller_name == "payments" %>
+        <%= nav_item "Reportes", reports_path, :chart, controller_name == "reports", desktop_only: true %>
         <%= nav_item "Más", more_path, :more, controller_name.in?(%w[more users settings]) %>
       </nav>
 

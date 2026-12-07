@@ -20,7 +20,7 @@
     <span class="stat__value"><%= pesos(@receivable) %></span>
     <span class="stat__hint">en cuentas corrientes</span>
   <% end %>
-  <%= link_to payments_path, class: "stat" do %>
+  <%= link_to reports_path, class: "stat" do %>
     <span class="stat__label">Cobrado en <%= l(@today, format: "%B") %></span>
     <span class="stat__value"><%= pesos(@collected_month) %></span>
     <span class="stat__hint">vendido <%= pesos(@sold_month) %></span>
