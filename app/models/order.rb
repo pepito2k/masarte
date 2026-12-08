@@ -24,6 +24,7 @@ class Order < ApplicationRecord
   validate :has_items
 
   before_validation :drop_empty_items
+  before_validation :default_discount
   before_save :compute_total
   after_save :sync_stock!
   before_destroy -> { sync_stock!(force_zero: true) }
@@ -109,6 +110,12 @@ class Order < ApplicationRecord
       value = discount_value.to_d
       amount = discount_kind == "porcentaje" ? (base * value / 100).round(2) : value
       amount.clamp(0, base)
+    end
+
+    # Un descuento vacío en el formulario llega como "" y significa "sin descuento".
+    def default_discount
+      self.discount_kind = "porcentaje" if discount_kind.blank?
+      self.discount_value = 0 if discount_value_before_type_cast.to_s.strip.empty?
     end
 
     def discount_not_above_subtotal
