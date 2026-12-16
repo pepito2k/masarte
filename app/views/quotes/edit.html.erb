@@ -1,0 +1,4 @@
+<% content_for :title, "Editar presupuesto" %>
+<%= page_header "Presupuesto ##{@quote.number}", back: quote_path(@quote) %>
+<%= render "form", quote: @quote %>
+<%= button_to "Eliminar presupuesto", quote_path(@quote), method: :delete, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Eliminar el presupuesto ##{@quote.number}?" } } %>

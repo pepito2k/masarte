@@ -1,0 +1,14 @@
+<%= link_to quote, class: "row" do %>
+  <span class="row__main">
+    <span class="row__title"><%= quote.recipient_name %></span>
+    <span class="row__meta">
+      #<%= quote.number %> · <%= l(quote.issued_on, format: "%-d %b") %>
+      <% if quote.valid_until && quote.abierto? && !quote.expired? %> · vence el <%= l(quote.valid_until, format: "%-d/%m") %><% end %>
+      <% unless quote.client %> · <em>no es cliente</em><% end %>
+    </span>
+  </span>
+  <span class="row__side">
+    <span class="row__amount"><%= pesos(quote.total) %></span>
+    <span class="badge badge--quote-<%= quote.status_key %>"><%= quote.status_label %></span>
+  </span>
+<% end %>

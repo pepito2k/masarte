@@ -1,0 +1,63 @@
+<% content_for :title, "Presupuesto ##{@quote.number}" %>
+<%= page_header "Presupuesto ##{@quote.number}", back: quotes_path do %>
+  <% if can_edit? && !@quote.convertido? %><%= link_to edit_quote_path(@quote), class: "icon-btn", aria: { label: "Editar" } do %><%= icon(:edit) %><% end %><% end %>
+<% end %>
+
+<div class="card order-head">
+  <div class="order-head__top">
+    <% if @quote.client %>
+      <%= link_to @quote.client.name, @quote.client, class: "order-head__client" %>
+    <% else %>
+      <span class="order-head__client"><%= @quote.prospect_name %></span>
+    <% end %>
+    <span class="badge badge--quote-<%= @quote.status_key %>"><%= @quote.status_label %></span>
+  </div>
+  <p class="order-head__meta"><%= icon(:calendar, size: 16) %> <%= l(@quote.issued_on, format: "%d/%m/%Y") %><% if @quote.valid_until %> · válido hasta el <%= l(@quote.valid_until, format: "%d/%m/%Y") %><% end %></p>
+  <% if @quote.client.nil? %>
+    <p class="order-head__meta"><%= icon(:clients, size: 16) %> Todavía no es cliente<%= " · #{@quote.prospect_phone}" if @quote.prospect_phone %></p>
+  <% end %>
+  <% if @quote.order %>
+    <p class="order-head__meta"><%= icon(:orders, size: 16) %> <%= link_to "Pedido ##{@quote.order.number}", @quote.order, class: "link" %></p>
+  <% end %>
+</div>
+
+<div class="share-card" data-controller="share" data-share-url-value="<%= @share_url %>" data-share-title-value="Presupuesto Masarte #<%= @quote.number %>">
+  <% message = "¡Hola#{" #{@quote.recipient_name}" if @quote.recipient_name}! Te paso el presupuesto de Masarte: #{@share_url}" %>
+  <%= link_to "https://wa.me/#{@quote.whatsapp_number}?text=#{ERB::Util.url_encode(message)}", class: "btn btn--primary btn--sm", target: "_blank", rel: "noopener" do %><%= icon(:whatsapp, size: 18) %> WhatsApp<% end %>
+  <button type="button" class="btn btn--ghost btn--sm" data-action="share#share" data-share-target="button"><%= icon(:share, size: 18) %> <span data-share-target="label">Link</span></button>
+  <%= link_to shared_quote_path(@quote.token), class: "btn btn--ghost btn--sm", target: "_blank", rel: "noopener" do %><%= icon(:print, size: 18) %> PDF<% end %>
+</div>
+
+<%= render "quotes/sheet", quote: @quote, items: @items %>
+
+<% if can_edit? %>
+  <% if @quote.convertible? %>
+    <%= form_with url: convert_quote_path(@quote), class: "card convert-card" do |f| %>
+      <h2 class="convert-card__title">Pasar a pedido</h2>
+      <p class="hint">Se crea un pedido con los mismos productos, precios, bonificaciones y descuento.</p>
+      <div class="field-row">
+        <% if @quote.client.nil? %>
+          <div class="field">
+            <%= label_tag :client_id, "Cliente" %>
+            <%= select_tag :client_id, options_for_select([ [ "Crear cliente «#{@quote.prospect_name}»", "nuevo" ] ]) + options_from_collection_for_select(Client.active.alphabetical, :id, :name), required: true %>
+          </div>
+        <% end %>
+        <div class="field">
+          <%= label_tag :delivery_date, "Fecha de entrega" %>
+          <%= date_field_tag :delivery_date, Date.tomorrow, required: true %>
+        </div>
+      </div>
+      <%= f.button class: "btn btn--primary btn--block" do %><%= icon(:orders, size: 18) %> Crear pedido<% end %>
+    <% end %>
+  <% end %>
+
+  <div class="actions-stack">
+    <% if @quote.abierto? %>
+      <%= button_to "Marcar aceptado", mark_quote_path(@quote, status: "aceptado"), method: :patch, class: "btn btn--ghost btn--block" %>
+      <%= button_to "Marcar rechazado", mark_quote_path(@quote, status: "rechazado"), method: :patch, class: "btn btn--text btn--danger btn--block" %>
+    <% elsif !@quote.convertido? %>
+      <%= button_to "Volver a abierto", mark_quote_path(@quote, status: "abierto"), method: :patch, class: "btn btn--text btn--block" %>
+    <% end %>
+    <%= link_to new_quote_path(copiar: @quote.id), class: "btn btn--text btn--block" do %>Duplicar presupuesto<% end %>
+  </div>
+<% end %>

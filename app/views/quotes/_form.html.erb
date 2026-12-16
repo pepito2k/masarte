@@ -1,0 +1,98 @@
+<%= form_with model: quote, class: "form", data: { controller: "order-form" } do |f| %>
+  <%= render "shared/errors", record: quote %>
+
+  <div class="card">
+    <div class="field">
+      <%= f.label :client_id, "Cliente" %>
+      <%= f.collection_select :client_id, Client.active.alphabetical.or(Client.where(id: quote.client_id)), :id, :name, { include_blank: "Todavía no es cliente" } %>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :prospect_name, "Nombre (si no es cliente)" %>
+        <%= f.text_field :prospect_name, placeholder: "Ej.: Café Central" %>
+      </div>
+      <div class="field">
+        <%= f.label :prospect_phone, "Teléfono" %>
+        <%= f.telephone_field :prospect_phone, placeholder: "09x xxx xxx", inputmode: "tel" %>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <%= f.label :issued_on, "Fecha" %>
+        <%= f.date_field :issued_on, required: true %>
+      </div>
+      <div class="field">
+        <%= f.label :valid_until, "Válido hasta" %>
+        <%= f.date_field :valid_until %>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section__title">Productos</h2>
+  <p class="hint">Sumá cantidades. En cada producto podés poner un precio especial y unidades bonificadas (sin cargo).</p>
+  <div class="qty-list">
+    <% current_category = nil %>
+    <%= f.fields_for :items, @lines do |item_f| %>
+      <% item = item_f.object; product = item.product %>
+      <% if product.category.to_s != current_category.to_s %>
+        <% current_category = product.category %>
+        <p class="qty-list__group"><%= current_category.presence || "Otros" %></p>
+      <% end %>
+      <div class="qty-row qty-row--quote <%= "has-qty" if item.quantity.to_d > 0 || item.bonus_quantity.to_d > 0 %>" data-order-form-target="line" data-price="<%= item.list_price.to_d %>">
+        <%= item_f.hidden_field :id if item.persisted? %>
+        <%= item_f.hidden_field :product_id %>
+        <div class="qty-row__info">
+          <span class="qty-row__name"><%= product.name %></span>
+          <span class="qty-row__price">Lista <%= pesos(item.list_price) %> / <%= product.unit_label.downcase %></span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="stepper__btn" data-action="order-form#decrement" aria-label="Restar <%= product.name %>"><%= icon(:minus, size: 18) %></button>
+          <%= item_f.number_field :quantity, value: (item.quantity.to_d > 0 ? qty(item.quantity) : ""), min: 0, step: "any", inputmode: "decimal", placeholder: "0", class: "stepper__input", data: { action: "input->order-form#recalc", order_form_target: "qty" }, aria: { label: "Cantidad de #{product.name}" } %>
+          <button type="button" class="stepper__btn" data-action="order-form#increment" aria-label="Sumar <%= product.name %>"><%= icon(:plus, size: 18) %></button>
+        </div>
+        <div class="quote-extras">
+          <label class="quote-extras__field">
+            <span>Precio especial</span>
+            <span class="input-prefix"><span>$</span><%= item_f.number_field :unit_price, value: item.unit_price.to_d.to_s("F").delete_suffix(".0"), min: 0, step: "0.01", inputmode: "decimal", placeholder: item.list_price.to_d.to_s("F").delete_suffix(".0"), data: { role: "price", action: "input->order-form#recalc" } %></span>
+          </label>
+          <label class="quote-extras__field">
+            <span>Bonificadas</span>
+            <%= item_f.number_field :bonus_quantity, value: (item.bonus_quantity.to_d > 0 ? qty(item.bonus_quantity) : ""), min: 0, step: "any", inputmode: "decimal", placeholder: "0", data: { role: "bonus", action: "input->order-form#recalc" } %>
+          </label>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="card discount-card">
+    <div class="discount-card__row">
+      <span class="discount-card__label">Descuento</span>
+      <div class="pills pills--tight" role="radiogroup" aria-label="Tipo de descuento">
+        <% Quote::DISCOUNT_KINDS.each do |value, label| %>
+          <label class="pill"><%= f.radio_button :discount_kind, value, data: { action: "order-form#recalc", order_form_target: "discountKind" } %><span><%= label %></span></label>
+        <% end %>
+      </div>
+      <%= f.number_field :discount_value, value: (quote.discount_value.to_d.zero? ? "" : quote.discount_value.to_d.to_s("F").delete_suffix(".0")), min: 0, step: "any", inputmode: "decimal", placeholder: "0", class: "discount-card__input", data: { action: "input->order-form#recalc", order_form_target: "discount" }, aria: { label: "Valor del descuento" } %>
+    </div>
+    <p class="discount-card__summary" data-order-form-target="breakdown"></p>
+  </div>
+
+  <div class="field">
+    <%= f.label :benefits, "Beneficios" %>
+    <%= f.text_area :benefits, rows: 3, placeholder: "Uno por línea. Ej.:\nEnvío sin costo\nExhibidor de regalo con el primer pedido" %>
+    <small class="hint">Aparecen destacados en el presupuesto que le mandás al cliente.</small>
+  </div>
+
+  <div class="field">
+    <%= f.label :notes, "Condiciones o notas" %>
+    <%= f.text_area :notes, rows: 2, placeholder: "Forma de pago, días de entrega, etc." %>
+  </div>
+
+  <div class="sticky-total">
+    <div>
+      <span class="sticky-total__label">Total</span>
+      <span class="sticky-total__value" data-order-form-target="total"><%= pesos(quote.total) %></span>
+    </div>
+    <%= f.submit (quote.persisted? ? "Guardar cambios" : "Crear presupuesto"), class: "btn btn--primary" %>
+  </div>
+<% end %>

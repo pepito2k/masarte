@@ -1,0 +1,20 @@
+<% content_for :title, "Presupuestos" %>
+<%= page_header "Presupuestos", back: more_path do %>
+  <% if can_edit? %><%= link_to new_quote_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %><% end %>
+<% end %>
+
+<nav class="segmented" aria-label="Vista">
+  <%= link_to "Abiertos", quotes_path(ver: "abiertos"), class: ("is-active" if @view == "abiertos") %>
+  <%= link_to "Todos", quotes_path(ver: "todos"), class: ("is-active" if @view == "todos") %>
+</nav>
+
+<% if @quotes.any? %>
+  <div class="list">
+    <%= render partial: "quotes/quote_row", collection: @quotes, as: :quote %>
+  </div>
+<% else %>
+  <div class="empty">
+    <p class="script"><%= @view == "abiertos" ? "No hay presupuestos abiertos." : "Todavía no hay presupuestos." %></p>
+    <% if can_edit? %><%= link_to "Armar un presupuesto", new_quote_path, class: "link" %><% end %>
+  </div>
+<% end %>

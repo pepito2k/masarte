@@ -42,6 +42,12 @@ Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en devel
   para el oro, la racha de días con medalla y festeja al llegar al oro. **Medallas** (`/medallas`)
   muestra el calendario del mes; Reportes cuenta las medallas del período. Se calcula con lo
   entregado neto de descuentos, igual que Reportes. Sin objetivo cargado no aparece nada.
+- **Presupuestos** (`/presupuestos`, desde Más): para un cliente o para alguien que todavía no lo es.
+  Cada producto puede llevar precio especial y unidades bonificadas (sin cargo); además hay descuento
+  general y una lista de beneficios. Se comparten por WhatsApp o con un link público
+  (`/p/<token>`, no pide usuario) que se puede imprimir o guardar en PDF. "Pasar a pedido" crea el pedido
+  con los mismos precios, bonificaciones y descuento (si no era cliente, lo da de alta). Las unidades
+  bonificadas también descuentan stock al entregar.
 - **Usuarios**: alta de personas que pueden entrar, con dos permisos: **Puede editar** o
   **Solo lectura**. Un usuario de solo lectura ve todas las pantallas pero no ve los botones para
   crear, editar o borrar, y el servidor rechaza cualquier cambio que intente. Sólo puede cambiar su

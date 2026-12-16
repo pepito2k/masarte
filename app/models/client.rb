@@ -1,6 +1,7 @@
 class Client < ApplicationRecord
   has_many :orders, dependent: :restrict_with_error
   has_many :payments, dependent: :restrict_with_error
+  has_many :quotes, dependent: :nullify
 
   normalizes :name, :contact_name, :zone, with: ->(v) { v.strip.presence }
   normalizes :email, with: ->(v) { v.strip.downcase.presence }
@@ -30,9 +31,13 @@ class Client < ApplicationRecord
   end
 
   def whatsapp_number
+    self.class.whatsapp_digits(phone)
+  end
+
+  # Teléfono uruguayo a formato internacional para wa.me: "094 123 456" → "59894123456".
+  def self.whatsapp_digits(phone)
     return if phone.blank?
-    digits = phone.gsub(/\D/, "")
-    digits = digits.sub(/\A0/, "")
+    digits = phone.gsub(/\D/, "").sub(/\A0/, "")
     digits.start_with?("598") ? digits : "598#{digits}"
   end
 

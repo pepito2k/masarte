@@ -15,6 +15,11 @@
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
   <% end %>
   <% end %>
+  <%= link_to quotes_path, class: "row" do %>
+    <span class="row__icon"><%= icon(:quote) %></span>
+    <span class="row__main"><span class="row__title">Presupuestos</span><span class="row__meta">Precios especiales, bonificaciones y beneficios para compartir</span></span>
+    <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
   <%= link_to price_list_products_path, class: "row" do %>
     <span class="row__icon"><%= icon(:print) %></span>
     <span class="row__main"><span class="row__title">Lista de precios</span><span class="row__meta">Para imprimir o compartir en PDF</span></span>

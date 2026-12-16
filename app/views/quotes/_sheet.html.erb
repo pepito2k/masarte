@@ -1,0 +1,40 @@
+<%# Detalle del presupuesto: se usa en la app y en el link que se comparte con el cliente. %>
+<div class="card ticket">
+  <% items.each do |item| %>
+    <div class="ticket__line">
+      <span class="ticket__qty"><%= qty(item.quantity) %></span>
+      <span class="ticket__name">
+        <%= item.product.name %>
+        <small>
+          <% if item.special_price? %><s><%= pesos(item.list_price) %></s> <strong class="quote-special"><%= pesos(item.unit_price) %></strong> c/u · precio especial<% else %><%= pesos(item.unit_price) %> c/u<% end %>
+        </small>
+        <% if item.bonus? %><small class="quote-bonus">+ <%= qty(item.bonus_quantity) %> bonificad<%= item.bonus_quantity == 1 ? "a" : "as" %> sin cargo</small><% end %>
+      </span>
+      <span class="ticket__sub"><%= pesos(item.subtotal) %></span>
+    </div>
+  <% end %>
+  <% if quote.discount? %>
+    <div class="ticket__extra"><span>Subtotal</span><span><%= pesos(quote.subtotal) %></span></div>
+    <div class="ticket__extra ticket__extra--discount"><span><%= quote.discount_label %></span><span>−<%= pesos(quote.discount_amount) %></span></div>
+  <% end %>
+  <div class="ticket__total">
+    <span>Total</span>
+    <span><%= pesos(quote.total) %></span>
+  </div>
+  <% if quote.savings.positive? %>
+    <p class="quote-savings">Ahorrás <%= pesos(quote.savings) %> frente a la lista de precios</p>
+  <% end %>
+</div>
+
+<% if quote.benefit_list.any? %>
+  <div class="card quote-benefits">
+    <h3 class="quote-benefits__title">Beneficios</h3>
+    <ul>
+      <% quote.benefit_list.each do |benefit| %><li><%= benefit %></li><% end %>
+    </ul>
+  </div>
+<% end %>
+
+<% if quote.notes.present? %>
+  <p class="note"><%= quote.notes %></p>
+<% end %>

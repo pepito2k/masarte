@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_040000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_050000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,6 +41,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_040000) do
     t.decimal "subtotal", precision: 12, scale: 2, default: "0.0", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "bonus_quantity", precision: 10, scale: 2, default: "0.0", null: false
     t.index ["order_id"], name: "index_order_items_on_order_id"
     t.index ["product_id"], name: "index_order_items_on_product_id"
   end
@@ -91,6 +92,43 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_040000) do
     t.index ["name"], name: "index_products_on_name", unique: true
   end
 
+  create_table "quote_items", force: :cascade do |t|
+    t.bigint "quote_id", null: false
+    t.bigint "product_id", null: false
+    t.decimal "quantity", precision: 10, scale: 2, default: "0.0", null: false
+    t.decimal "bonus_quantity", precision: 10, scale: 2, default: "0.0", null: false
+    t.decimal "unit_price", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "list_price", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "subtotal", precision: 12, scale: 2, default: "0.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_quote_items_on_product_id"
+    t.index ["quote_id"], name: "index_quote_items_on_quote_id"
+  end
+
+  create_table "quotes", force: :cascade do |t|
+    t.bigint "client_id"
+    t.string "prospect_name"
+    t.string "prospect_phone"
+    t.date "issued_on", null: false
+    t.date "valid_until"
+    t.string "status", default: "abierto", null: false
+    t.text "benefits"
+    t.text "notes"
+    t.string "discount_kind", default: "porcentaje", null: false
+    t.decimal "discount_value", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "discount_amount", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "subtotal", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "total", precision: 12, scale: 2, default: "0.0", null: false
+    t.bigint "order_id"
+    t.string "token", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id"], name: "index_quotes_on_client_id"
+    t.index ["order_id"], name: "index_quotes_on_order_id"
+    t.index ["token"], name: "index_quotes_on_token", unique: true
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
@@ -139,6 +177,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_040000) do
   add_foreign_key "orders", "clients"
   add_foreign_key "payments", "clients"
   add_foreign_key "payments", "orders"
+  add_foreign_key "quote_items", "products"
+  add_foreign_key "quote_items", "quotes"
+  add_foreign_key "quotes", "clients"
+  add_foreign_key "quotes", "orders"
   add_foreign_key "sessions", "users"
   add_foreign_key "stock_movements", "orders"
   add_foreign_key "stock_movements", "products"

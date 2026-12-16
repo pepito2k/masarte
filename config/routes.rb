@@ -15,6 +15,13 @@ Rails.application.routes.draw do
       patch :reopen
     end
   end
+  resources :quotes, path: "presupuestos" do
+    member do
+      post :convert
+      patch :mark
+    end
+  end
+  get "p/:token" => "shared_quotes#show", as: :shared_quote
   get "stock" => "stock#edit", as: :stock
   post "stock" => "stock#update"
   resources :payments, except: :show

@@ -15,6 +15,9 @@
   <% if @order.client.located? %>
     <p class="order-head__meta"><%= link_to client_directions_url(@order.client), class: "chip", target: "_blank", rel: "noopener" do %><%= icon(:truck, size: 16) %> Cómo llegar<% end %></p>
   <% end %>
+  <% if @order.quote %>
+    <p class="order-head__meta"><%= icon(:quote, size: 16) %> <%= link_to "Desde el presupuesto ##{@order.quote.number}", @order.quote, class: "link" %></p>
+  <% end %>
   <% if @order.notes.present? %><p class="note"><%= @order.notes %></p><% end %>
 </div>
 
@@ -22,7 +25,7 @@
   <% @items.each do |item| %>
     <div class="ticket__line">
       <span class="ticket__qty"><%= qty(item.quantity) %></span>
-      <span class="ticket__name"><%= item.product.name %><small><%= pesos(item.unit_price) %> c/u</small></span>
+      <span class="ticket__name"><%= item.product.name %><small><%= pesos(item.unit_price) %> c/u</small><% if item.bonus_quantity.to_d.positive? %><small class="quote-bonus">+ <%= qty(item.bonus_quantity) %> bonificadas sin cargo</small><% end %></span>
       <span class="ticket__sub"><%= pesos(item.subtotal) %></span>
     </div>
   <% end %>

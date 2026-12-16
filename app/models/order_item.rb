@@ -2,10 +2,16 @@ class OrderItem < ApplicationRecord
   belongs_to :order
   belongs_to :product
 
-  validates :quantity, numericality: { greater_than: 0 }
+  validates :quantity, :bonus_quantity, numericality: { greater_than_or_equal_to: 0 }
+  validate { errors.add(:quantity, "tiene que ser mayor que 0") unless units.positive? }
   validates :unit_price, numericality: { greater_than_or_equal_to: 0 }
 
   before_validation :set_prices
+
+  # Unidades que salen del stock: las cobradas más las bonificadas.
+  def units
+    quantity.to_d + bonus_quantity.to_d
+  end
 
   private
     def set_prices

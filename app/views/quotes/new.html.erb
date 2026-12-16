@@ -1,0 +1,3 @@
+<% content_for :title, "Nuevo presupuesto" %>
+<%= page_header "Nuevo presupuesto", back: (@quote.client ? client_path(@quote.client) : quotes_path) %>
+<%= render "form", quote: @quote %>

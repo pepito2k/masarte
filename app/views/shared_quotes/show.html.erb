@@ -1,0 +1,64 @@
+<% content_for :title, "Presupuesto Masarte ##{@quote.number}" %>
+<div class="price-list quote-public">
+  <div class="price-list__toolbar no-print">
+    <% if authenticated? %><%= link_to "← Volver", quote_path(@quote), class: "link" %><% else %><span></span><% end %>
+    <button type="button" class="btn btn--primary btn--sm" onclick="window.print()">Imprimir o guardar PDF</button>
+  </div>
+
+  <div class="price-sheet">
+    <%= image_tag "masarte-header.jpg", alt: "Masarte. El arte de hacer cosas ricas. Tradición, creatividad y buen sabor.", class: "price-sheet__header" %>
+    <div class="quote-public__head">
+      <div>
+        <p class="quote-public__label">Presupuesto para</p>
+        <p class="quote-public__name"><%= @quote.recipient_name %></p>
+      </div>
+      <div class="quote-public__meta">
+        <p>N.º <%= @quote.number %></p>
+        <p><%= l(@quote.issued_on, format: "%d/%m/%Y") %></p>
+        <% if @quote.valid_until %><p>Válido hasta el <%= l(@quote.valid_until, format: "%d/%m/%Y") %></p><% end %>
+      </div>
+    </div>
+
+    <table class="price-sheet__table quote-public__table">
+      <thead><tr><th scope="col">Cant.</th><th scope="col">Producto</th><th scope="col">Precio</th><th scope="col">Importe</th></tr></thead>
+      <tbody>
+        <% @items.each do |item| %>
+          <tr>
+            <td><%= qty(item.quantity) %><% if item.bonus? %><small class="quote-bonus">+<%= qty(item.bonus_quantity) %> sin cargo</small><% end %></td>
+            <td><%= item.product.name %><% if item.special_price? %><small class="quote-special">Precio especial</small><% end %></td>
+            <td><% if item.special_price? %><s><%= pesos(item.list_price) %></s><br><% end %><%= pesos(item.unit_price) %></td>
+            <td><%= pesos(item.subtotal) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <% if @quote.discount? %>
+          <tr><td colspan="3">Subtotal</td><td><%= pesos(@quote.subtotal) %></td></tr>
+          <tr class="quote-public__discount"><td colspan="3"><%= @quote.discount_label %></td><td>−<%= pesos(@quote.discount_amount) %></td></tr>
+        <% end %>
+        <tr class="quote-public__total"><td colspan="3">Total</td><td><%= pesos(@quote.total) %></td></tr>
+      </tfoot>
+    </table>
+    <% if @quote.savings.positive? %>
+      <p class="quote-public__savings">Ahorrás <%= pesos(@quote.savings) %> frente a la lista de precios.</p>
+    <% end %>
+
+    <% if @quote.benefit_list.any? %>
+      <div class="quote-public__benefits">
+        <p class="quote-public__label">Beneficios</p>
+        <ul><% @quote.benefit_list.each do |benefit| %><li><%= benefit %></li><% end %></ul>
+      </div>
+    <% end %>
+    <% if @quote.notes.present? %>
+      <p class="quote-public__notes"><%= simple_format(@quote.notes, {}, wrapper_tag: "span") %></p>
+    <% end %>
+
+    <div class="price-sheet__bar"></div>
+    <% if @phones.any? %>
+      <p class="price-sheet__footer">
+        <span>Pedidos:</span>
+        <% @phones.each do |phone| %><span><%= phone %></span><% end %>
+      </p>
+    <% end %>
+  </div>
+</div>
