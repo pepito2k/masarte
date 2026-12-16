@@ -42,7 +42,10 @@ Usuario de desarrollo: `admin@masarte.uy` / `masarte123` (sólo se crea en devel
   para el oro, la racha de días con medalla y festeja al llegar al oro. **Medallas** (`/medallas`)
   muestra el calendario del mes; Reportes cuenta las medallas del período. Se calcula con lo
   entregado neto de descuentos, igual que Reportes. Sin objetivo cargado no aparece nada.
-- **Usuarios**: alta de personas que pueden entrar.
+- **Usuarios**: alta de personas que pueden entrar, con dos permisos: **Puede editar** o
+  **Solo lectura**. Un usuario de solo lectura ve todas las pantallas pero no ve los botones para
+  crear, editar o borrar, y el servidor rechaza cualquier cambio que intente. Sólo puede cambiar su
+  nombre y contraseña. Nadie puede cambiar su propio permiso, así la app nunca queda sin editores.
 
 El saldo de un cliente es lo entregado menos lo cobrado. Los pedidos pendientes o cancelados no suman.
 

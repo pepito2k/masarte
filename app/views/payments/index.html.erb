@@ -1,6 +1,6 @@
 <% content_for :title, "Cobros" %>
 <%= page_header "Cobros" do %>
-  <%= link_to new_payment_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Registrar<% end %>
+  <% if can_edit? %><%= link_to new_payment_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Registrar<% end %><% end %>
 <% end %>
 
 <div class="day-picker">

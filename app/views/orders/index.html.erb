@@ -1,6 +1,6 @@
 <% content_for :title, "Pedidos" %>
 <%= page_header "Pedidos" do %>
-  <%= link_to new_order_path(fecha: (@view == "dia" ? @date : nil)), class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %>
+  <% if can_edit? %><%= link_to new_order_path(fecha: (@view == "dia" ? @date : nil)), class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %><% end %>
 <% end %>
 
 <nav class="segmented" aria-label="Vista">
@@ -35,6 +35,6 @@
 <% else %>
   <div class="empty">
     <p class="script"><%= @view == "pendientes" ? "No hay pedidos pendientes." : "No hay pedidos para mostrar." %></p>
-    <%= link_to "Cargar un pedido", new_order_path(fecha: (@view == "dia" ? @date : nil)), class: "link" %>
+    <% if can_edit? %><%= link_to "Cargar un pedido", new_order_path(fecha: (@view == "dia" ? @date : nil)), class: "link" %><% end %>
   </div>
 <% end %>

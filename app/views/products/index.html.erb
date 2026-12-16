@@ -1,8 +1,10 @@
 <% content_for :title, "Productos" %>
 <%= page_header "Productos" do %>
   <%= link_to price_list_products_path, class: "icon-btn", aria: { label: "Lista de precios para imprimir" }, title: "Lista de precios" do %><%= icon(:print) %><% end %>
-  <%= link_to new_product_path, class: "icon-btn", aria: { label: "Nuevo producto" }, title: "Nuevo producto" do %><%= icon(:plus) %><% end %>
-  <%= link_to stock_path, class: "btn btn--primary btn--sm", aria: { label: "Cargar stock" } do %><%= icon(:box, size: 18) %> Stock<% end %>
+  <% if can_edit? %>
+    <%= link_to new_product_path, class: "icon-btn", aria: { label: "Nuevo producto" }, title: "Nuevo producto" do %><%= icon(:plus) %><% end %>
+    <%= link_to stock_path, class: "btn btn--primary btn--sm", aria: { label: "Cargar stock" } do %><%= icon(:box, size: 18) %> Stock<% end %>
+  <% end %>
 <% end %>
 
 <nav class="segmented" aria-label="Filtro">
@@ -32,6 +34,6 @@
 <% else %>
   <div class="empty">
     <p class="script"><%= @filter == "bajo" ? "Ningún producto con stock bajo." : "Todavía no hay productos." %></p>
-    <% unless @filter == "bajo" %><%= link_to "Agregar el primero", new_product_path, class: "link" %><% end %>
+    <% unless @filter == "bajo" || !can_edit? %><%= link_to "Agregar el primero", new_product_path, class: "link" %><% end %>
   </div>
 <% end %>

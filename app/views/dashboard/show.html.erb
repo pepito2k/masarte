@@ -29,10 +29,12 @@
   <% end %>
 </div>
 
+<% if can_edit? %>
 <div class="quick-actions">
   <%= link_to new_order_path(fecha: @today), class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo pedido<% end %>
   <%= link_to new_payment_path, class: "btn btn--ghost btn--sm" do %><%= icon(:payments, size: 18) %> Registrar cobro<% end %>
 </div>
+<% end %>
 
 <% if @late_orders.any? %>
   <section class="section">
@@ -56,7 +58,7 @@
   <% else %>
     <div class="empty">
       <p class="script">Hoy no hay repartos agendados.</p>
-      <%= link_to "Cargar un pedido", new_order_path(fecha: @today), class: "link" %>
+      <% if can_edit? %><%= link_to "Cargar un pedido", new_order_path(fecha: @today), class: "link" %><% end %>
     </div>
   <% end %>
 </section>
@@ -65,7 +67,7 @@
   <section class="section">
     <div class="section__head">
       <h2 class="section__title section__title--warn"><%= icon(:box, size: 18) %> Stock bajo</h2>
-      <%= link_to "Cargar stock", stock_path, class: "link" %>
+      <% if can_edit? %><%= link_to "Cargar stock", stock_path, class: "link" %><% end %>
     </div>
     <div class="list">
       <% @low_stock.each do |product| %>

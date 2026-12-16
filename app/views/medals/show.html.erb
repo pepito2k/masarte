@@ -2,7 +2,7 @@
 <%= page_header "Medallas", back: root_path %>
 
 <% unless @configured %>
-  <div class="flash flash--alert"><%= icon(:alert, size: 18) %><span>Todavía no hay objetivo diario. <%= link_to "Configuralo en Ajustes", edit_settings_path, class: "link" %>.</span></div>
+  <div class="flash flash--alert"><%= icon(:alert, size: 18) %><span>Todavía no hay objetivo diario.<% if can_edit? %> <%= link_to "Configuralo en Ajustes", edit_settings_path, class: "link" %>.<% end %></span></div>
 <% end %>
 
 <div class="day-picker">

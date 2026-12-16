@@ -9,6 +9,22 @@
       <%= f.label :email_address, "Email" %>
       <%= f.email_field :email_address, required: true, autocomplete: "off" %>
     </div>
+    <% if can_edit? && user != Current.user %>
+      <fieldset class="field">
+        <legend>Permisos</legend>
+        <div class="role-options">
+          <% User::ROLES.each do |value, label| %>
+            <label class="role-option">
+              <%= f.radio_button :role, value %>
+              <span>
+                <strong><%= label %></strong>
+                <small><%= value == "lector" ? "Ve clientes, pedidos, cobros, stock y reportes, pero no puede cambiar nada." : "Puede cargar y modificar todos los datos." %></small>
+              </span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+    <% end %>
     <div class="field">
       <%= f.label :password, user.persisted? ? "Nueva contraseña (dejala vacía para no cambiarla)" : "Contraseña" %>
       <%= f.password_field :password, required: user.new_record?, autocomplete: "new-password", minlength: 8, maxlength: 72 %>

@@ -1,6 +1,6 @@
 <% content_for :title, @client.name %>
 <%= page_header @client.name, back: clients_path do %>
-  <%= link_to edit_client_path(@client), class: "icon-btn", aria: { label: "Editar cliente" } do %><%= icon(:edit) %><% end %>
+  <% if can_edit? %><%= link_to edit_client_path(@client), class: "icon-btn", aria: { label: "Editar cliente" } do %><%= icon(:edit) %><% end %><% end %>
 <% end %>
 
 <div class="card client-card">
@@ -26,6 +26,7 @@
   </div>
 </div>
 
+<% if can_edit? %>
 <%= form_with url: locate_client_path(@client), method: :patch, class: "geo-card", data: { controller: "geolocate", geolocate_submit_value: true, geolocate_confirm_value: (@client.located? ? "¿Reemplazar la ubicación guardada por la actual?" : "") } do %>
   <%= hidden_field_tag :latitude, nil, data: { geolocate_target: "latitude" } %>
   <%= hidden_field_tag :longitude, nil, data: { geolocate_target: "longitude" } %>
@@ -45,6 +46,14 @@
   </div>
   <button type="button" class="btn btn--ghost btn--sm" data-action="geolocate#locate" data-geolocate-target="button"><%= @client.located? ? "Actualizar" : "Guardar aquí" %></button>
 <% end %>
+<% elsif @client.located? %>
+  <div class="geo-card">
+    <div class="geo-card__info">
+      <span class="geo-card__title"><%= icon(:map, size: 18) %> Ubicación guardada</span>
+      <span class="geo-card__meta"><%= link_to "#{@client.latitude.round(5)}, #{@client.longitude.round(5)}", client_map_url(@client), target: "_blank", rel: "noopener", class: "link" %></span>
+    </div>
+  </div>
+<% end %>
 
 <div class="balance <%= @balance.positive? ? 'balance--debt' : 'balance--ok' %>">
   <span class="balance__label">Saldo de cuenta</span>
@@ -54,10 +63,12 @@
   </span>
 </div>
 
+<% if can_edit? %>
 <div class="quick-actions">
   <%= link_to new_order_path(cliente: @client), class: "btn btn--primary" do %><%= icon(:plus, size: 18) %> Pedido<% end %>
   <%= link_to new_payment_path(cliente: @client), class: "btn btn--ghost" do %><%= icon(:payments, size: 18) %> Cobro<% end %>
 </div>
+<% end %>
 
 <% if @pending_orders.any? %>
   <section class="section">
@@ -74,7 +85,7 @@
     <div class="list">
       <% @statement.each do |entry| %>
         <% record = entry[:record] %>
-        <%= link_to (entry[:kind] == :order ? order_path(record) : edit_payment_path(record)), class: "row" do %>
+        <%= editable_row (entry[:kind] == :order ? order_path(record) : edit_payment_path(record)), class: "row", editable: entry[:kind] == :order || can_edit? do %>
           <span class="row__date"><%= fecha(entry[:date]) %></span>
           <span class="row__main">
             <% if entry[:kind] == :order %>

@@ -1,4 +1,4 @@
-<%= link_to edit_payment_path(payment), class: "row" do %>
+<%= editable_row edit_payment_path(payment), class: "row" do %>
   <span class="row__date"><%= fecha(payment.paid_on) %></span>
   <span class="row__main">
     <span class="row__title"><%= payment.client.name %></span>

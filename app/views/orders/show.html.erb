@@ -1,6 +1,6 @@
 <% content_for :title, "Pedido ##{@order.number}" %>
 <%= page_header "Pedido ##{@order.number}", back: orders_path(fecha: @order.delivery_date) do %>
-  <%= link_to edit_order_path(@order), class: "icon-btn", aria: { label: "Editar" } do %><%= icon(:edit) %><% end %>
+  <% if can_edit? %><%= link_to edit_order_path(@order), class: "icon-btn", aria: { label: "Editar" } do %><%= icon(:edit) %><% end %><% end %>
 <% end %>
 
 <div class="card order-head">
@@ -42,6 +42,7 @@
   <% end %>
 </div>
 
+<% if can_edit? %>
 <div class="actions-stack">
   <% if @order.pendiente? %>
     <%= button_to deliver_order_path(@order), method: :patch, params: { cobrar: 1, metodo: "efectivo" }, class: "btn btn--primary btn--block" do %><%= icon(:check, size: 18) %> Entregado y cobrado en efectivo<% end %>
@@ -62,3 +63,4 @@
     <%= button_to "Eliminar pedido", order_path(@order), method: :delete, class: "btn btn--text btn--danger btn--block", form: { data: { turbo_confirm: "¿Eliminar el pedido? No se puede deshacer." } } %>
   <% end %>
 </div>
+<% end %>

@@ -15,7 +15,7 @@
       <%= status_badge(order) %>
     </span>
   <% end %>
-  <% if quick_deliver && order.pendiente? %>
+  <% if quick_deliver && order.pendiente? && can_edit? %>
     <%= button_to deliver_order_path(order), method: :patch, class: "row__action", form: { data: { turbo_confirm: "¿Marcar el pedido de #{order.client.name} como entregado?" } }, aria: { label: "Marcar entregado" } do %>
       <%= icon(:check, size: 20) %>
     <% end %>

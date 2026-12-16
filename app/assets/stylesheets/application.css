@@ -640,3 +640,17 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 .medal-thresholds { grid-template-columns: repeat(3, 1fr); }
 .weekday-goals label, .medal-thresholds label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--brown-2); }
 .input-prefix > span:last-child:not(:first-child) { padding-right: 12px; }
+
+/* ---------- Usuarios y permisos ---------- */
+[hidden] { display: none !important; }
+fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.role-options { display: grid; gap: 8px; margin-top: 6px; }
+.role-option {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; cursor: pointer;
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper);
+}
+.role-option input { margin-top: 3px; accent-color: var(--ember); }
+.role-option span { display: flex; flex-direction: column; gap: 2px; }
+.role-option strong { color: var(--brown); }
+.role-option small { color: var(--muted); font-size: 13px; font-weight: 500; }
+.role-option:has(input:checked) { border-color: var(--ember); background: var(--ember-soft); }

@@ -1,4 +1,5 @@
 class UsersController < ApplicationController
+  skip_before_action :forbid_changes_for_readers, only: %i[edit update], if: :own_account?
   before_action :set_user, only: %i[edit update destroy]
 
   def index
@@ -11,6 +12,7 @@ class UsersController < ApplicationController
 
   def create
     @user = User.new(user_params)
+    assign_role
     if @user.save
       redirect_to users_path, notice: "Usuario creado."
     else
@@ -24,7 +26,9 @@ class UsersController < ApplicationController
   def update
     attrs = user_params
     attrs = attrs.except(:password) if attrs[:password].blank?
-    if @user.update(attrs)
+    @user.assign_attributes(attrs)
+    assign_role
+    if @user.save
       redirect_to users_path, notice: "Usuario actualizado."
     else
       render :edit, status: :unprocessable_entity
@@ -45,7 +49,17 @@ class UsersController < ApplicationController
       @user = User.find(params[:id])
     end
 
+    def own_account?
+      params[:id].to_s == Current.user&.id.to_s
+    end
+
     def user_params
       params.require(:user).permit(:name, :email_address, :password)
+    end
+
+    # Sólo quien puede editar asigna roles, y nadie cambia el suyo: así la app nunca se queda sin editores.
+    def assign_role
+      role = params.dig(:user, :role)
+      @user.role = role if role.in?(User::ROLES.keys) && can_edit? && @user != Current.user
     end
 end

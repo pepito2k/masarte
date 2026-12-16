@@ -1,4 +1,9 @@
 module ApplicationHelper
+  # Una fila que lleva a un formulario: para quien no puede editar se muestra igual, pero sin link.
+  def editable_row(path, editable: can_edit?, **options, &block)
+    editable ? link_to(path, options, &block) : content_tag(:div, options, &block)
+  end
+
   def pesos(amount, sign: false)
     amount = amount.to_d
     precision = (amount % 1).zero? ? 0 : 2

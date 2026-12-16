@@ -1,6 +1,6 @@
 <% content_for :title, "Clientes" %>
 <%= page_header "Clientes" do %>
-  <%= link_to new_client_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %>
+  <% if can_edit? %><%= link_to new_client_path, class: "btn btn--primary btn--sm" do %><%= icon(:plus, size: 18) %> Nuevo<% end %><% end %>
 <% end %>
 
 <%= form_with url: clients_path, method: :get, class: "search", data: { controller: "autosubmit", turbo_frame: "clients", turbo_action: "replace" } do %>
@@ -39,7 +39,7 @@
   <% else %>
     <div class="empty">
       <p class="script">No encontramos clientes.</p>
-      <%= link_to "Agregar un cliente", new_client_path, class: "link" %>
+      <% if can_edit? %><%= link_to "Agregar un cliente", new_client_path, class: "link" %><% end %>
     </div>
   <% end %>
 <% end %>

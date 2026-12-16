@@ -1,4 +1,5 @@
-<% if day.nil? %>
+<% if day.nil? && !can_edit? %>
+<% elsif day.nil? %>
   <%= link_to edit_settings_path, class: "goal goal--empty" do %>
     <span>🥇 Poné un objetivo diario de ventas y ganá medallas cada día.</span>
     <%= icon(:chevron, size: 18) %>

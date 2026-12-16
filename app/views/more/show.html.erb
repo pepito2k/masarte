@@ -8,10 +8,12 @@
     <span class="row__main"><span class="row__title">Reportes de ventas</span><span class="row__meta">Ventas por día, producto, categoría y cliente</span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
   <% end %>
+  <% if can_edit? %>
   <%= link_to stock_path, class: "row" do %>
     <span class="row__icon"><%= icon(:box) %></span>
     <span class="row__main"><span class="row__title">Cargar stock</span><span class="row__meta">Ingreso o conteo de todos los productos</span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
   <% end %>
   <%= link_to price_list_products_path, class: "row" do %>
     <span class="row__icon"><%= icon(:print) %></span>
@@ -23,10 +25,12 @@
     <span class="row__main"><span class="row__title">Medallas</span><span class="row__meta">Calendario de objetivos cumplidos y racha</span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
   <% end %>
+  <% if can_edit? %>
   <%= link_to edit_settings_path, class: "row" do %>
     <span class="row__icon"><%= icon(:phone) %></span>
     <span class="row__main"><span class="row__title">Ajustes</span><span class="row__meta">Objetivo diario, medallas y teléfonos de la lista de precios</span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
+  <% end %>
   <% end %>
   <%= link_to users_path, class: "row" do %>
     <span class="row__icon"><%= icon(:users) %></span>
@@ -35,7 +39,7 @@
   <% end %>
   <%= link_to edit_user_path(Current.user), class: "row" do %>
     <span class="row__icon"><%= icon(:edit) %></span>
-    <span class="row__main"><span class="row__title">Mi cuenta</span><span class="row__meta"><%= Current.user.email_address %></span></span>
+    <span class="row__main"><span class="row__title">Mi cuenta</span><span class="row__meta"><%= Current.user.email_address %><%= " · Solo lectura" if Current.user.read_only? %></span></span>
     <span class="row__chev"><%= icon(:chevron, size: 18) %></span>
   <% end %>
 </div>
